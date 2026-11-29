@@ -1,6 +1,10 @@
 # ISEKAI SYSTEM
 
 <p align="center">
+  <img src="assets/concept/1795943367223.png" alt="Isekai System — Minecraft Bedrock RPG" width="100%" />
+</p>
+
+<p align="center">
   <strong>A Minecraft Bedrock RPG add-on built around the feeling of being summoned into another world.</strong>
   <br />
   Progression. System interfaces. Cinematic abilities. Return By Death.
