@@ -172,5 +172,155 @@
     }, { once: true });
   }
 
+
+  // WEBSITE AUDIO SYSTEM
+  // Playback starts only after an explicit visitor action.
+  const soundConsole = document.querySelector('.sound-console');
+  const soundToggle = document.querySelector('.sound-toggle');
+  const soundLabel = document.querySelector('.sound-label');
+  const soundTrackLabel = document.querySelector('.sound-track-label');
+  const soundVolume = document.querySelector('.sound-volume');
+  const soundNext = document.querySelector('.sound-next');
+
+  if (soundConsole && soundToggle && soundVolume) {
+    const musicTracks = [
+      '01 - KASANERU [1153382560].mp3',
+      '02 - I SAW A DREAM [1153382554].mp3',
+      "03 - WHAT'S THE WEATHER [1153382542].mp3",
+      '04 - TEA PARTY [1153382527].mp3',
+      '05 - THE FATE OF A SPIRIT [1153382509].mp3',
+      '06 - THE PUPPET MASTER [1153382500].mp3',
+      '07 - A SERVANT [1153382494].mp3',
+      '08 - HER AMETHYST EYES [1153382485].mp3',
+      '09 - BEHEAD ME [1153382473].mp3'
+    ];
+    const uiSounds = {
+      select: 'assets/audio/ui/Select - 01.wav',
+      activate: 'assets/audio/ui/HUD Screen - 01.wav',
+      notify: 'assets/audio/ui/Notification.wav'
+    };
+
+    let trackIndex = 0;
+    let soundEnabled = false;
+    let wasPlayingBeforeHide = false;
+    const music = new Audio();
+    music.preload = 'none';
+    music.loop = false;
+
+    const volumeLevel = () => Math.max(0, Math.min(1, Number(soundVolume.value) / 100));
+    const trackPath = (name) => 'assets/audio/' + encodeURIComponent(name);
+    const trackName = (name) => name.replace(/^\\d+\\s*-\\s*/, '').replace(/\\s*\\[[^\\]]+\\]\\.mp3$/i, '');
+
+    const updateSoundUI = () => {
+      soundConsole.classList.toggle('is-playing', soundEnabled && !music.paused);
+      soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+      soundToggle.setAttribute('aria-label', soundEnabled ? 'Turn website sound off' : 'Enable website sound');
+      soundLabel.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
+      soundTrackLabel.textContent = soundEnabled ? 'NOW PLAYING / ' + trackName(musicTracks[trackIndex]) : 'TRACK / STANDBY';
+    };
+
+    const playUiSound = (kind) => {
+      if (!soundEnabled || document.hidden) return;
+      const source = uiSounds[kind];
+      if (!source) return;
+      const effect = new Audio(source);
+      effect.preload = 'auto';
+      effect.volume = volumeLevel() * (kind === 'notify' ? 0.48 : 0.3);
+      effect.play().catch(() => {});
+    };
+
+    const loadTrack = (index) => {
+      trackIndex = (index + musicTracks.length) % musicTracks.length;
+      music.src = trackPath(musicTracks[trackIndex]);
+      music.load();
+      updateSoundUI();
+    };
+
+    const startMusic = async () => {
+      try {
+        if (!music.src) loadTrack(trackIndex);
+        music.volume = volumeLevel() * 0.45;
+        await music.play();
+        soundEnabled = true;
+        updateSoundUI();
+        playUiSound('activate');
+      } catch (error) {
+        soundEnabled = false;
+        updateSoundUI();
+        soundLabel.textContent = 'TAP TO RETRY';
+      }
+    };
+
+    const stopMusic = () => {
+      soundEnabled = false;
+      music.pause();
+      updateSoundUI();
+    };
+
+    const nextTrack = async () => {
+      const shouldPlay = soundEnabled;
+      loadTrack(trackIndex + 1);
+      if (shouldPlay) {
+        try {
+          music.volume = volumeLevel() * 0.45;
+          await music.play();
+          updateSoundUI();
+        } catch (error) {
+          stopMusic();
+        }
+      }
+    };
+
+    soundToggle.addEventListener('click', () => {
+      if (soundEnabled) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    soundNext?.addEventListener('click', () => {
+      if (soundEnabled) playUiSound('select');
+      nextTrack();
+    });
+
+    soundVolume.addEventListener('input', () => {
+      music.volume = volumeLevel() * 0.45;
+    });
+
+    music.addEventListener('ended', nextTrack);
+    music.addEventListener('error', () => {
+      soundTrackLabel.textContent = 'TRACK UNAVAILABLE';
+      if (soundEnabled) nextTrack();
+    });
+
+    document.addEventListener('click', (event) => {
+      const control = event.target.closest('a, button');
+      if (!control || control.closest('.sound-console')) return;
+      if (control.classList.contains('descent-trigger')) {
+        playUiSound('notify');
+      } else {
+        playUiSound('select');
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && soundEnabled && !music.paused) {
+        wasPlayingBeforeHide = true;
+        music.pause();
+      } else if (!document.hidden && wasPlayingBeforeHide && soundEnabled) {
+        wasPlayingBeforeHide = false;
+        music.play().catch(() => {
+          soundTrackLabel.textContent = 'TAP TO RESUME';
+        });
+      }
+      updateSoundUI();
+    });
+
+    music.addEventListener('play', updateSoundUI);
+    music.addEventListener('pause', updateSoundUI);
+    updateSoundUI();
+  }
+
   root.classList.add('js-ready');
 })();
