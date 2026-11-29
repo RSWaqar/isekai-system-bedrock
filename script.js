@@ -84,6 +84,57 @@
     }, { passive: true });
   }
 
+  // The descent is one long, sticky scene. Scroll position advances the artwork and its three lore fragments.
+  const cinematic = document.querySelector('.cinematic');
+  const cinematicArt = document.querySelector('.cinematic-image');
+  const cinematicCaptions = cinematic ? [...cinematic.querySelectorAll('.cinematic-caption[data-chapter]')] : [];
+  const particleField = cinematic ? cinematic.querySelector('.cinematic-particles') : null;
+
+  if (cinematic && cinematicArt) {
+    if (particleField && !reduceMotion) {
+      const particleCount = window.matchMedia('(max-width: 700px)').matches ? 12 : 20;
+      for (let i = 0; i < particleCount; i += 1) {
+        const particle = document.createElement('span');
+        particle.className = 'cinematic-particle';
+        particle.style.setProperty('--particle-x', (4 + Math.random() * 92).toFixed(2) + '%');
+        particle.style.setProperty('--particle-size', (2 + Math.random() * 3).toFixed(1) + 'px');
+        particle.style.setProperty('--particle-duration', (8 + Math.random() * 10).toFixed(2) + 's');
+        particle.style.setProperty('--particle-delay', (-Math.random() * 16).toFixed(2) + 's');
+        particle.style.setProperty('--particle-drift', (Math.random() * 90 - 45).toFixed(1) + 'px');
+        particleField.appendChild(particle);
+      }
+    }
+
+    const updateDescent = () => {
+      const rect = cinematic.getBoundingClientRect();
+      const range = Math.max(1, cinematic.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / range));
+      const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+      cinematic.classList.toggle('is-active', inView);
+
+      // Pan through the enlarged artwork instead of shrinking it into a thumbnail.
+      cinematicArt.style.objectPosition = '50% ' + (16 + progress * 68).toFixed(1) + '%';
+
+      if (cinematicCaptions.length) {
+        const chapter = Math.min(cinematicCaptions.length - 1, Math.floor(progress * cinematicCaptions.length));
+        cinematicCaptions.forEach((caption, index) => {
+          caption.classList.toggle('is-active', index === chapter);
+        });
+      }
+    };
+
+    updateDescent();
+    window.addEventListener('scroll', () => {
+      if (progressFrame) return;
+      progressFrame = window.requestAnimationFrame(() => {
+        progressFrame = 0;
+        updateProgress();
+        updateDescent();
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateDescent, { passive: true });
+  }
+
   // Keep the cinematic captions readable with either portrait or landscape artwork.
   const cinematicImage = document.querySelector('.cinematic-image');
   const cinematicSection = document.querySelector('.cinematic');
