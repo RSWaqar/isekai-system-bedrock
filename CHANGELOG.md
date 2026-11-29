@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.3 (2026-11-29)
+Step: Step 1.3
+
+- Added: 6
+- Changed: 8
+- Removed: 0
+- Added files:
+  - `IsekaiSystem_BP/entities/system_button.json`
+  - `IsekaiSystem_BP/scripts/stats.js`
+  - `IsekaiSystem_RP/animations/system_screen.animation.json`
+  - `IsekaiSystem_RP/entity/system_button.entity.json`
+  - `IsekaiSystem_RP/models/entity/system_hit.geo.json`
+  - `IsekaiSystem_RP/textures/entity/clear.png`
+- Changed files:
+  - `IsekaiSystem_BP/manifest.json`
+  - `IsekaiSystem_BP/scripts/main.js`
+  - `IsekaiSystem_BP/scripts/screen.js`
+  - `IsekaiSystem_RP/entity/system_screen.entity.json`
+  - `IsekaiSystem_RP/manifest.json`
+  - `IsekaiSystem_RP/models/entity/system_screen.geo.json`
+  - `IsekaiSystem_RP/textures/entity/system_screen.png`
+  - `IsekaiSystem_RP/textures/items/system_orb.png`
+
 ## v1.2 (2026-11-29)
 Step: Step 1.2
 

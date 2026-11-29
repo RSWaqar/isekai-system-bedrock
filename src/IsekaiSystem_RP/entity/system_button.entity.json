@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "isekai:system_button",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/clear"
+      },
+      "geometry": {
+        "default": "geometry.system_hit"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

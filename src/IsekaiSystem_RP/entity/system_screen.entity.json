@@ -4,13 +4,21 @@
     "description": {
       "identifier": "isekai:system_screen",
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_alphablend"
       },
       "textures": {
         "default": "textures/entity/system_screen"
       },
       "geometry": {
         "default": "geometry.system_screen"
+      },
+      "animations": {
+        "open": "animation.system_screen.open"
+      },
+      "scripts": {
+        "animate": [
+          "open"
+        ]
       },
       "render_controllers": [
         "controller.render.default"

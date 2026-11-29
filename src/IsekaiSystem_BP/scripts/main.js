@@ -1,6 +1,7 @@
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import "./screen.js";
+import { addPoints, setPoints, clearStats } from "./stats.js";
 
 // =====================================================
 //  SETTINGS (tweak numbers here)
@@ -9,6 +10,8 @@ const CONFIG = {
   baseXpToLevel: 50,         // XP needed to go from level 1 to 2
   xpPerLevelIncrease: 25,    // each next level needs this much more
   maxLevel: 100,
+  startingPoints: 3,   // stat points you begin with
+  pointsPerLevel: 2,   // stat points gained per level
   defaultMobXp: 5,
   mobXp: {
     "minecraft:zombie": 10,
@@ -71,9 +74,11 @@ function addXp(player, amount) {
   player.setDynamicProperty(KEY_XP, xp);
 
   if (level > oldLevel) {
+    const gained = (level - oldLevel) * CONFIG.pointsPerLevel;
+    addPoints(player, gained);
     enqueue(player, {
       title: "§l§b[ LEVEL UP ]",
-      lines: ["§fYou have leveled up.", "", `§eLevel ${oldLevel}  §f->  §eLevel ${level}`],
+      lines: ["§fYou have leveled up.", "", `§eLevel ${oldLevel}  §f->  §eLevel ${level}`, `§7+${gained} stat points`],
       accept: "Confirm",
       sound: "random.levelup",
     });
@@ -237,6 +242,7 @@ function bindSystem(player) {
   player.setDynamicProperty(KEY_STARTED, true);
   player.setDynamicProperty(KEY_LEVEL, 1);
   player.setDynamicProperty(KEY_XP, 0);
+  setPoints(player, CONFIG.startingPoints);
   try {
     player.runCommand("give @s clock 1");
   } catch (e) {
@@ -253,6 +259,7 @@ function bindSystem(player) {
       "§fWelcome.",
       "",
       "§7Use the §bSystem Orb§7 to open your System Screen.",
+      "§7Tap the §bSTR / AGI / INT§7 buttons on the screen to spend stat points.",
       "§7A §eClock§7 opens the simple Status Window.",
       "§7Defeat monsters to gain XP and level up.",
     ],
@@ -321,6 +328,7 @@ system.afterEvents.scriptEventReceive.subscribe((event) => {
     player.setDynamicProperty(KEY_STARTED, undefined);
     player.setDynamicProperty(KEY_LEVEL, undefined);
     player.setDynamicProperty(KEY_XP, undefined);
+    clearStats(player);
     startWelcome(player);
   } else if (event.id === "sys:test") {
     enqueue(player, {
