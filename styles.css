@@ -1257,3 +1257,86 @@ body {
   .progress-bar span { animation: progress-arrive .9s ease-out both; }
   @keyframes progress-arrive { from { width: 0; } to { width: var(--bar-value); } }
 }
+
+
+/* WEBSITE AUDIO CONSOLE */
+.sound-console {
+  position: fixed;
+  z-index: 100;
+  right: 22px;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: auto minmax(105px, 150px) auto;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 28px);
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 91, 116, .34);
+  background: linear-gradient(115deg, rgba(22, 2, 9, .94), rgba(8, 2, 5, .94));
+  box-shadow: 0 12px 42px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.07);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.sound-toggle, .sound-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 91, 116, .28);
+  background: rgba(105, 0, 24, .2);
+  color: #ffe8eb;
+  font: 700 9px var(--mono);
+  letter-spacing: 1.4px;
+  cursor: pointer;
+}
+.sound-toggle:hover, .sound-next:hover {
+  border-color: #ff7185;
+  background: rgba(150, 0, 32, .38);
+}
+.sound-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a6670;
+  box-shadow: 0 0 0 transparent;
+}
+.sound-console.is-playing .sound-indicator {
+  background: #ff536d;
+  box-shadow: 0 0 12px #ff536d;
+}
+.sound-console.is-playing .sound-toggle { color: #ffb3bf; }
+.sound-details { display: grid; gap: 5px; min-width: 0; }
+.sound-track-label {
+  overflow: hidden;
+  color: #c995a0;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sound-volume {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin: 3px 0;
+  accent-color: #ff536d;
+  cursor: pointer;
+}
+.sound-next { min-width: 48px; padding-inline: 8px; }
+.sound-next span { font-size: 17px; line-height: 0; }
+@media (max-width: 520px) {
+  .sound-console {
+    right: 12px;
+    bottom: 12px;
+    grid-template-columns: auto minmax(78px, 1fr) auto;
+    gap: 7px;
+    padding: 8px;
+  }
+  .sound-toggle { padding-inline: 8px; font-size: 8px; }
+  .sound-next { min-width: 39px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-console, .sound-toggle, .sound-next { transition: none !important; }
+}
