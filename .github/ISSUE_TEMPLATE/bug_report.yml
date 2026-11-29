@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible problem in Isekai System.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please test in a separate world and include enough detail to reproduce the issue."
+  - type: input
+    id: version
+    attributes:
+      label: Add-on version
+      placeholder: "1.8.1"
+    validations:
+      required: true
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft Bedrock version
+      placeholder: "1.26.x"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open a test world..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Content Log or error messages
+      description: Paste relevant errors, if available.
+    validations:
+      required: false
