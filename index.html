@@ -17,12 +17,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=crimson-progress-1">
-  <script src="script.js?v=crimson-progress-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=crimson-audio-1">
+  <script src="script.js?v=crimson-audio-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <aside class="sound-console" aria-label="Website audio controls">
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Enable website sound">
+      <span class="sound-indicator" aria-hidden="true"></span>
+      <span class="sound-label">SOUND OFF</span>
+    </button>
+    <div class="sound-details">
+      <span class="sound-track-label" aria-live="polite">TRACK / STANDBY</span>
+      <input class="sound-volume" type="range" min="0" max="100" value="35" aria-label="Music volume">
+    </div>
+    <button class="sound-next" type="button" aria-label="Play next music track" title="Next track">NEXT <span aria-hidden="true">›</span></button>
+  </aside>
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Isekai System home">
