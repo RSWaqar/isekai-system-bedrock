@@ -127,7 +127,42 @@
   setupCanvas('bloodParticles','particles');
   setupCanvas('bloodRain','rain');
 
-  // Promote the supplied artwork into the atmospheric CSS layers after it loads.\n  const cinematic=$('.cinematic-image');\n  if(cinematic){cinematic.addEventListener('load',()=>document.documentElement.style.setProperty('--cinematic-art','url(\"'+cinematic.currentSrc+'\")'),{once:true});}\n\n  // Artwork parallax follows scroll gently; static on touch and reduced-motion devices.\n  const cinematicImage=$('.cinematic-image');\n  if(cinematicImage&&!reduce&&finePointer&&'IntersectionObserver' in window){\n    let visible=false,parallaxTick=false;\n    const section=$('.cinematic-scroll');\n    const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting)},{rootMargin:'100px'});\n    if(section)io.observe(section);\n    addEventListener('scroll',()=>{if(!visible||parallaxTick)return;parallaxTick=true;requestAnimationFrame(()=>{const r=section.getBoundingClientRect();const offset=Math.max(-16,Math.min(16,(innerHeight/2-(r.top+r.height/2))*.025));cinematicImage.style.transform='translate3d(0,'+offset+'px,0)';parallaxTick=false})},{passive:true});\n  }\n\n  // Subtle cursor-following glass highlight; no tilt or pointer work on touch screens.
+  // Detect whether the available artwork is a tall cinematic image or a landscape fallback.
+  const cinematicImage=$('.cinematic-image');
+  const cinematicSection=$('.cinematic-scroll');
+  const setArtworkMode=()=>{
+    if(!cinematicImage||!cinematicSection)return;
+    const ratio=cinematicImage.naturalWidth/(cinematicImage.naturalHeight||1);
+    cinematicSection.classList.toggle('is-landscape-art',ratio>.8);
+    if(cinematicImage.currentSrc){
+      const safeUrl=cinematicImage.currentSrc.replace(/["\\\\]/g,'');
+      document.documentElement.style.setProperty('--cinematic-art','url("'+safeUrl+'")');
+    }
+  };
+  if(cinematicImage){
+    if(cinematicImage.complete)setArtworkMode();
+    cinematicImage.addEventListener('load',setArtworkMode,{once:true});
+    cinematicImage.addEventListener('error',()=>cinematicSection?.classList.add('is-landscape-art'),{once:true});
+  }
+
+  // Restrained parallax only on desktop pointers; never on touch or reduced-motion devices.
+  if(cinematicImage&&cinematicSection&&!reduce&&finePointer&&'IntersectionObserver' in window){
+    let visible=false,tick=false;
+    const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting)},{rootMargin:'100px'});
+    io.observe(cinematicSection);
+    addEventListener('scroll',()=>{
+      if(!visible||tick)return;
+      tick=true;
+      requestAnimationFrame(()=>{
+        const r=cinematicSection.getBoundingClientRect();
+        const offset=Math.max(-10,Math.min(10,(innerHeight/2-(r.top+r.height/2))*.018));
+        cinematicImage.style.transform='translate3d(0,'+offset+'px,0)';
+        tick=false;
+      });
+    },{passive:true});
+  }
+
+  // Subtle cursor-following glass highlight; no tilt or pointer work on touch screens.
   if(finePointer&&!reduce){
     $$('.feature-card,.doc-card').forEach(el=>el.addEventListener('pointermove',e=>{
       const r=el.getBoundingClientRect();
