@@ -1,5 +1,6 @@
 import { world, system } from "@minecraft/server";
 import { releaseCamera } from "./cinematic.js";
+import { isRbdBusy, trackedIds as rbdTracked, RBD_HANDS_ID, RBD_CLOCK_ID } from "./rbdstate.js";
 import { STAT_LABELS, getStat, getPoints, spendPoint } from "./stats.js";
 import { XP_CONFIG, getLevel, getXp, xpNeeded, getSystemXp } from "./progress.js";
 import {
@@ -116,7 +117,7 @@ function removeEntity(entity) {
   }
 }
 
-function closeScreen(playerId) {
+export function closeScreen(playerId) {
   const s = screens.get(playerId);
   if (!s) return;
   removeEntity(s.entity);
@@ -158,6 +159,7 @@ function openScreen(player) {
 
 function toggleScreen(player) {
   if (!alive(player)) return;
+  if (isRbdBusy(player.id)) return; // the System is busy rewinding
   const now = system.currentTick;
   const lt = lastTap.get(player.id);
   if (lt !== undefined && now - lt < 8) return; // that was a button tap, not an Orb use
@@ -300,6 +302,7 @@ system.runInterval(() => {
 // ---------- Cleanup: remove leftovers (restarts, crashes) ----------
 system.runInterval(() => {
   const tracked = trackedBlastIds();
+  for (const id of rbdTracked) tracked.add(id);
   for (const s of screens.values()) {
     try {
       if (s.shield) tracked.add(s.shield.id);
@@ -310,7 +313,7 @@ system.runInterval(() => {
     }
   }
   for (const dimId of ["overworld", "nether", "the_end"]) {
-    for (const type of [SCREEN_ID, BUTTON_ID, SHIELD_ID, BLAST_ID, WAVE_ID]) {
+    for (const type of [SCREEN_ID, BUTTON_ID, SHIELD_ID, BLAST_ID, WAVE_ID, RBD_HANDS_ID, RBD_CLOCK_ID]) {
       try {
         for (const e of world.getDimension(dimId).getEntities({ type })) {
           if (!tracked.has(e.id)) e.remove();

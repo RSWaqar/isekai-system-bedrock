@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.8.1 (2026-11-29)
+Step: Step 2
+
+- Added: 15
+- Changed: 7
+- Removed: 0
+- Added files:
+  - `IsekaiSystem_BP/entities/rbd_clock.json`
+  - `IsekaiSystem_BP/entities/rbd_hands.json`
+  - `IsekaiSystem_BP/scripts/rbd.js`
+  - `IsekaiSystem_BP/scripts/rbdstate.js`
+  - `IsekaiSystem_RP/animations/rbd_clock.animation.json`
+  - `IsekaiSystem_RP/animations/rbd_hands.animation.json`
+  - `IsekaiSystem_RP/entity/rbd_clock.entity.json`
+  - `IsekaiSystem_RP/entity/rbd_hands.entity.json`
+  - `IsekaiSystem_RP/models/entity/rbd_clock.geo.json`
+  - `IsekaiSystem_RP/models/entity/rbd_hands.geo.json`
+  - `IsekaiSystem_RP/sounds/rbd/panic.ogg`
+  - `IsekaiSystem_RP/sounds/rbd/rewind.ogg`
+  - `IsekaiSystem_RP/sounds/sound_definitions.json`
+  - `IsekaiSystem_RP/textures/entity/rbd_clock.png`
+  - `IsekaiSystem_RP/textures/entity/rbd_hands.png`
+- Changed files:
+  - `IsekaiSystem_BP/manifest.json`
+  - `IsekaiSystem_BP/scripts/cinematic.js`
+  - `IsekaiSystem_BP/scripts/guardian.js`
+  - `IsekaiSystem_BP/scripts/main.js`
+  - `IsekaiSystem_BP/scripts/screen.js`
+  - `IsekaiSystem_RP/manifest.json`
+  - `IsekaiSystem_RP/texts/en_US.lang`
+
 ## v1.7 (2026-11-29)
 Step: Step 1.7
 

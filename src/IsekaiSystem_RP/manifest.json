@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Isekai System RP - Step 1.7",
-    "description": "Rolling ground wave with cracks, shield frame, glass look.",
+    "name": "Isekai System RP - Step 2",
+    "description": "Return By Death visuals and sounds.",
     "uuid": "b4841a2e-2066-4f8c-bc95-cd372d678c96",
     "version": [
       1,
-      7,
-      0
+      8,
+      1
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,8 @@
       "uuid": "5c0565f9-f18c-4ade-8cb0-32991a1ca9cd",
       "version": [
         1,
-        7,
-        0
+        8,
+        1
       ]
     }
   ]

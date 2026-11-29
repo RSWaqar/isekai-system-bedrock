@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "isekai:rbd_clock",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/rbd_clock"
+      },
+      "geometry": {
+        "default": "geometry.rbd_clock"
+      },
+      "animations": {
+        "play": "animation.rbd_clock.play"
+      },
+      "scripts": {
+        "animate": [
+          "play"
+        ],
+        "scale": "1.8"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

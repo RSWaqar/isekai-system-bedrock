@@ -46,6 +46,8 @@ const ALWAYS_SKIP = [
   "isekai:system_shield",
   "isekai:system_blast",
   "isekai:system_wave",
+  "isekai:rbd_hands",
+  "isekai:rbd_clock",
 ];
 
 const KEY_BLAST_AT = "sys_blast_at";
@@ -78,6 +80,15 @@ export function trackedBlastIds() {
     }
   }
   return ids;
+}
+
+// Removes any shockwave pictures that are still playing (used by Return By Death)
+export function abortBlasts() {
+  for (const b of blasts) {
+    removeSafe(b.ring);
+    removeSafe(b.wave);
+  }
+  blasts.length = 0;
 }
 
 // ---------- Shockwave cooldown (world time, so it survives leaving and rejoining) ----------
@@ -115,7 +126,7 @@ export function tryBlast(player) {
 }
 
 // ---------- Shockwave ----------
-export function triggerBlast(player) {
+export function triggerBlast(player, opts = {}) {
   const dim = player.dimension;
   const loc = player.location;
   const center = { x: loc.x, y: loc.y, z: loc.z };
@@ -134,12 +145,12 @@ export function triggerBlast(player) {
   }
   blasts.push({
     dim, center, start: system.currentTick, ring, wave,
-    owner: player, xp: 0, count: 0, seen: new Set(), reported: false,
+    owner: player, xp: 0, count: 0, seen: new Set(), reported: false, visualOnly: !!opts.visual,
   });
 
-  playBlastCamera(player);
+  if (!opts.visual) playBlastCamera(player);
 
-  if (GUARD_CONFIG.shakeIntensity > 0) {
+  if (GUARD_CONFIG.shakeIntensity > 0 && !opts.visual) {
     try {
       player.runCommand(`camerashake add @s ${GUARD_CONFIG.shakeIntensity} ${GUARD_CONFIG.shakeSeconds} positional`);
     } catch (e) {
@@ -173,7 +184,7 @@ system.runInterval(() => {
     const b = blasts[i];
     const t = now - b.start;
 
-    if (t <= GUARD_CONFIG.blastTicks) {
+    if (t <= GUARD_CONFIG.blastTicks && !b.visualOnly) {
       // The wave grows quickly at first, then slows (ease out)
       const p = t / GUARD_CONFIG.blastTicks;
       const r = GUARD_CONFIG.blastRadius * (1 - (1 - p) * (1 - p));

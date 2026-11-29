@@ -31,7 +31,7 @@ const running = new Map(); // player id -> token of the current cinematic
 
 const ease = (seconds, type) => ({ easeTime: seconds, easeType: type ?? EasingType?.InOutSine });
 
-function horizontalFacing(player) {
+export function horizontalFacing(player) {
   const d = player.getViewDirection();
   let fx = d.x;
   let fz = d.z;
@@ -46,7 +46,7 @@ function horizontalFacing(player) {
 }
 
 // Pull a camera point toward the player if a wall is in the way
-function clearPoint(player, from, to) {
+export function clearPoint(player, from, to) {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const dz = to.z - from.z;

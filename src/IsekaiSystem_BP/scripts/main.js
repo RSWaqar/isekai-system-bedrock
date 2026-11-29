@@ -1,6 +1,9 @@
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import "./screen.js";
+import "./rbd.js";
+import { triggerRBD } from "./rbd.js";
+import { isRbdBusy, onRewind } from "./rbdstate.js";
 import { addPoints, setPoints, clearStats, getStat, getPoints, STAT_KEYS, STAT_LABELS } from "./stats.js";
 import {
   XP_CONFIG, KEY_LEVEL, KEY_XP, getLevel, getXp, xpNeeded, xpForMob, getSystemXp, clearSystemXp,
@@ -126,6 +129,7 @@ system.runInterval(() => {
     try {
       const health = player.getComponent("minecraft:health");
       if (health && health.currentValue <= 0) continue;
+      if (isRbdBusy(player.id)) continue; // no popups during the death sequence or panic
       const last = lastCombat.get(player.id);
       if (last !== undefined && system.currentTick - last < CONFIG.combatQuietTicks) continue;
       presentNext(player);
@@ -148,6 +152,12 @@ world.afterEvents.entityHurt.subscribe((event) => {
   } catch (e) {
     // ignore
   }
+});
+
+// After a rewind the old popups no longer make sense
+onRewind((player) => {
+  queues.set(player.id, []);
+  lastCombat.delete(player.id);
 });
 
 world.afterEvents.playerLeave.subscribe((event) => {
@@ -246,6 +256,18 @@ function bindSystem(player) {
     console.warn(`Give orb error: ${e}`);
   }
   enqueue(player, {
+    title: "§l§5[ STARTING BONUS ]",
+    lines: [
+      "§fSkill acquired: §5Return By Death",
+      "",
+      "§7When you die, time rewinds to the checkpoint.",
+      "§7Only you remember.",
+      "§8The System cannot be refused.",
+    ],
+    accept: "Understood",
+    sound: "random.levelup",
+  });
+  enqueue(player, {
     title: "§l§b[ SYSTEM ]",
     lines: [
       "§fWelcome.",
@@ -268,12 +290,8 @@ function startWelcome(player) {
     decline: "Decline",
     onAccept: (p) => bindSystem(p),
     onDecline: (p) => {
-      enqueue(p, {
-        title: "§l§c[ ERROR ]",
-        lines: ["§fRefusal is not permitted.", "", "§7The System has been bound regardless."],
-        accept: "...",
-        onAccept: (p2) => bindSystem(p2),
-      });
+      // Refusing the System is fatal. Return By Death takes over, then the System binds anyway.
+      if (!triggerRBD(p, { cause: "refusal", onDone: (p2) => bindSystem(p2) })) bindSystem(p);
     },
   });
 }
@@ -323,6 +341,7 @@ system.afterEvents.scriptEventReceive.subscribe((event) => {
     clearStats(player);
     clearSystemXp(player);
     clearBlastCooldown(player);
+    player.setDynamicProperty("rbd_uses", 0);
     startWelcome(player);
   } else if (event.id === "sys:test") {
     enqueue(player, {

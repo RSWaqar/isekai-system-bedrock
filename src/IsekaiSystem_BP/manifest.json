@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Isekai System - Step 1.7",
-    "description": "Rolling ground wave, cinematic camera, shield frame.",
+    "name": "Isekai System - Step 2",
+    "description": "Return By Death: shadow hands, world rewind, panic state.",
     "uuid": "1d299336-bb9c-4dc8-be3f-fe0222686556",
     "version": [
       1,
-      7,
-      0
+      8,
+      1
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,8 @@
       "uuid": "9f95b1a0-333b-4d15-be01-d42f21ee6296",
       "version": [
         1,
-        7,
-        0
+        8,
+        1
       ]
     },
     {
@@ -31,8 +31,8 @@
       "uuid": "047a4eb1-daaa-4341-899f-742b7f5664ff",
       "version": [
         1,
-        7,
-        0
+        8,
+        1
       ],
       "entry": "scripts/main.js"
     }
@@ -50,8 +50,8 @@
       "uuid": "b4841a2e-2066-4f8c-bc95-cd372d678c96",
       "version": [
         1,
-        7,
-        0
+        8,
+        1
       ]
     }
   ]
