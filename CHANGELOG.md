@@ -1,5 +1,34 @@
 # Changelog
 
+## v1.5 (2026-11-29)
+Step: Step 1.5
+
+- Added: 12
+- Changed: 8
+- Removed: 0
+- Added files:
+  - `IsekaiSystem_BP/entities/system_blast.json`
+  - `IsekaiSystem_BP/entities/system_shield.json`
+  - `IsekaiSystem_BP/scripts/guardian.js`
+  - `IsekaiSystem_BP/scripts/progress.js`
+  - `IsekaiSystem_RP/animations/system_blast.animation.json`
+  - `IsekaiSystem_RP/animations/system_shield.animation.json`
+  - `IsekaiSystem_RP/entity/system_blast.entity.json`
+  - `IsekaiSystem_RP/entity/system_shield.entity.json`
+  - `IsekaiSystem_RP/models/entity/system_blast.geo.json`
+  - `IsekaiSystem_RP/models/entity/system_shield.geo.json`
+  - `IsekaiSystem_RP/textures/entity/system_blast.png`
+  - `IsekaiSystem_RP/textures/entity/system_shield.png`
+- Changed files:
+  - `IsekaiSystem_BP/entities/system_button.json`
+  - `IsekaiSystem_BP/manifest.json`
+  - `IsekaiSystem_BP/scripts/main.js`
+  - `IsekaiSystem_BP/scripts/screen.js`
+  - `IsekaiSystem_RP/animations/system_screen.animation.json`
+  - `IsekaiSystem_RP/manifest.json`
+  - `IsekaiSystem_RP/models/entity/system_screen.geo.json`
+  - `IsekaiSystem_RP/textures/entity/system_screen.png`
+
 ## v1.3 (2026-11-29)
 Step: Step 1.3
 

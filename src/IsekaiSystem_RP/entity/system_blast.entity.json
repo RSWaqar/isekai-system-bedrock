@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "isekai:system_blast",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/system_blast"
+      },
+      "geometry": {
+        "default": "geometry.system_blast"
+      },
+      "animations": {
+        "play": "animation.system_blast.play"
+      },
+      "scripts": {
+        "animate": [
+          "play"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

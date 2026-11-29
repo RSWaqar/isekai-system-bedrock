@@ -1,80 +1,47 @@
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import "./screen.js";
-import { addPoints, setPoints, clearStats } from "./stats.js";
+import { addPoints, setPoints, clearStats, getStat, getPoints, STAT_KEYS, STAT_LABELS } from "./stats.js";
+import {
+  XP_CONFIG, KEY_LEVEL, KEY_XP, getLevel, getXp, xpNeeded, xpForMob, getSystemXp, clearSystemXp,
+} from "./progress.js";
+import { setBlessingHandler } from "./guardian.js";
 
 // =====================================================
 //  SETTINGS (tweak numbers here)
 // =====================================================
 const CONFIG = {
-  baseXpToLevel: 50,         // XP needed to go from level 1 to 2
-  xpPerLevelIncrease: 25,    // each next level needs this much more
-  maxLevel: 100,
-  startingPoints: 3,   // stat points you begin with
-  pointsPerLevel: 2,   // stat points gained per level
-  defaultMobXp: 5,
-  mobXp: {
-    "minecraft:zombie": 10,
-    "minecraft:skeleton": 12,
-    "minecraft:spider": 10,
-    "minecraft:creeper": 15,
-    "minecraft:enderman": 30,
-    "minecraft:witch": 25,
-    "minecraft:blaze": 25,
-    "minecraft:wither_skeleton": 30,
-    "minecraft:ender_dragon": 500,
-    "minecraft:warden": 1000,
-    "minecraft:cow": 1,
-    "minecraft:pig": 1,
-    "minecraft:sheep": 1,
-    "minecraft:chicken": 1,
-  },
   // Popups wait until you have not fought for this long (20 ticks = 1 second)
   combatQuietTicks: 100,
   // How often the System checks whether it can show a waiting popup
   checkIntervalTicks: 20,
   maxFailedAttempts: 5,
 };
+// XP numbers (levels, stat points, mob values) live in progress.js
 
-// Saved data keys (stored on the player)
+// Saved data key (stored on the player)
 const KEY_STARTED = "sys_started";
-const KEY_LEVEL = "sys_level";
-const KEY_XP = "sys_xp";
 
 // =====================================================
-//  PLAYER DATA
+//  PLAYER XP
 // =====================================================
-function getLevel(player) {
-  const v = player.getDynamicProperty(KEY_LEVEL);
-  return typeof v === "number" ? v : 1;
-}
-
-function getXp(player) {
-  const v = player.getDynamicProperty(KEY_XP);
-  return typeof v === "number" ? v : 0;
-}
-
-function xpNeeded(level) {
-  return CONFIG.baseXpToLevel + (level - 1) * CONFIG.xpPerLevelIncrease;
-}
-
 // XP is gained silently. Only a level up shows a popup.
 function addXp(player, amount) {
   const oldLevel = getLevel(player);
   let level = oldLevel;
   let xp = getXp(player) + amount;
 
-  while (level < CONFIG.maxLevel && xp >= xpNeeded(level)) {
+  while (level < XP_CONFIG.maxLevel && xp >= xpNeeded(level)) {
     xp -= xpNeeded(level);
     level += 1;
   }
-  if (level >= CONFIG.maxLevel) xp = 0;
+  if (level >= XP_CONFIG.maxLevel) xp = 0;
 
   player.setDynamicProperty(KEY_LEVEL, level);
   player.setDynamicProperty(KEY_XP, xp);
 
   if (level > oldLevel) {
-    const gained = (level - oldLevel) * CONFIG.pointsPerLevel;
+    const gained = (level - oldLevel) * XP_CONFIG.pointsPerLevel;
     addPoints(player, gained);
     enqueue(player, {
       title: "§l§b[ LEVEL UP ]",
@@ -189,6 +156,22 @@ world.afterEvents.playerLeave.subscribe((event) => {
   lastCombat.delete(event.playerId);
 });
 
+// The System's blessing: shown once after the shockwave removed something
+setBlessingHandler((player, xp, count) => {
+  enqueue(player, {
+    title: "§l§d[ BLESSING ]",
+    lines: [
+      "§fThe System has cleansed the area.",
+      "",
+      `§7Life forms removed: §f${count}`,
+      `§dSystem XP gained: §f+${xp}`,
+      "§8Separate from your player XP.",
+    ],
+    accept: "Receive",
+    sound: "random.orb",
+  });
+});
+
 // =====================================================
 //  STATUS WINDOW (use a Clock)
 // =====================================================
@@ -196,7 +179,7 @@ async function openStatus(player) {
   try {
     const level = getLevel(player);
     const xp = getXp(player);
-    const maxed = level >= CONFIG.maxLevel;
+    const maxed = level >= XP_CONFIG.maxLevel;
     const need = maxed ? 0 : xpNeeded(level);
 
     const health = player.getComponent("minecraft:health");
@@ -207,16 +190,21 @@ async function openStatus(player) {
     const filled = Math.round(ratio * 20);
     const bar = `§b${"|".repeat(filled)}§8${"|".repeat(20 - filled)}`;
 
+    const statLine = STAT_KEYS.map((k) => `§7${STAT_LABELS[k]} §f${getStat(player, k)}`).join("  ");
+
     const lines = [
+      "§b-- PLAYER --",
       `§7Name:   §f${player.name}`,
       `§7Level:  §e${level}`,
       "§7Title:  §fNone",
       `§7HP:     §c${hp} §7/ §c${hpMax}`,
-      "",
       `§7XP:     §a${xp} §7/ §a${maxed ? "MAX" : need}`,
       bar,
+      `${statLine}  §8|  §6Points §f${getPoints(player)}`,
       "",
-      "§8Stats, skills and more will unlock here.",
+      "§d-- BLESSING OF THE SYSTEM --",
+      `§dSystem XP: §f${getSystemXp(player)}`,
+      "§8Kept for new System features (coming later).",
     ];
 
     const form = new ActionFormData()
@@ -242,7 +230,7 @@ function bindSystem(player) {
   player.setDynamicProperty(KEY_STARTED, true);
   player.setDynamicProperty(KEY_LEVEL, 1);
   player.setDynamicProperty(KEY_XP, 0);
-  setPoints(player, CONFIG.startingPoints);
+  setPoints(player, XP_CONFIG.startingPoints);
   try {
     player.runCommand("give @s clock 1");
   } catch (e) {
@@ -309,7 +297,7 @@ world.afterEvents.entityDie.subscribe((event) => {
     const dead = event.deadEntity;
     if (dead.typeId === "minecraft:player") return;
 
-    addXp(killer, CONFIG.mobXp[dead.typeId] ?? CONFIG.defaultMobXp);
+    addXp(killer, xpForMob(dead.typeId));
   } catch (e) {
     console.warn(`Kill XP error: ${e}`);
   }
@@ -329,6 +317,7 @@ system.afterEvents.scriptEventReceive.subscribe((event) => {
     player.setDynamicProperty(KEY_LEVEL, undefined);
     player.setDynamicProperty(KEY_XP, undefined);
     clearStats(player);
+    clearSystemXp(player);
     startWelcome(player);
   } else if (event.id === "sys:test") {
     enqueue(player, {

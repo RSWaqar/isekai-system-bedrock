@@ -1,38 +1,51 @@
 import { world, system } from "@minecraft/server";
 import { STAT_LABELS, getStat, getPoints, spendPoint } from "./stats.js";
+import { XP_CONFIG, getLevel, getXp, xpNeeded, getSystemXp } from "./progress.js";
+import {
+  triggerBlast, spawnShield, followShield, applyGuardEffects, trackedBlastIds, SHIELD_ID, BLAST_ID,
+} from "./guardian.js";
 
 // =====================================================
 //  SYSTEM SCREEN: floating 3D window (isekai:system_screen)
-//  The System Orb opens / closes it. Invisible touch targets
-//  (isekai:system_button) sit on top of the STR / AGI / INT
-//  buttons so you can tap them directly.
+//  The System Orb opens / closes it.
+//  The screen stays FIXED in the world once opened, so you can aim your
+//  crosshair (or tap) at its buttons. It only moves if you walk away.
+//  Invisible touch targets (isekai:system_button) sit on the
+//  STR / AGI / INT buttons.
 // =====================================================
 const SCREEN_ID = "isekai:system_screen";
 const BUTTON_ID = "isekai:system_button";
 const ORB_ID = "isekai:system_orb";
 
 const SCREEN_CONFIG = {
-  distance: 1.8,       // blocks in front of your eyes
-  rightOffset: 0.0,    // move the screen right (negative = left)
-  upOffset: 0.0,       // move the screen up (negative = down)
-  smoothing: 0.35,     // 0.1 = very floaty, 1 = locked instantly
-  snapDistance: 6,     // if the screen is further than this, it jumps to you
+  distance: 1.8,        // blocks in front of your eyes when opened
+  rightOffset: 0.0,     // shift right when opened (negative = left)
+  upOffset: 0.0,        // shift up from eye level when opened
+  smoothing: 0.25,      // how fast it glides when it re-anchors
+  leashDistance: 3.5,   // walk further than this and it comes to you
+  leashHeight: 2.5,     // same, for going up or down
+  snapDistance: 6,      // if it is further than this, it jumps to you
   toggleCooldownTicks: 10,
   tapCooldownTicks: 6,
-  hitboxSize: 0.36,    // must match collision_box in system_button.json
-  unit: 1 / 16,        // model units -> blocks
+  hitboxSize: 0.36,     // touch target width: must match collision_box width in system_button.json
+  hitboxHeight: 0.22,   // touch target height: must match collision_box height
+  unit: 1 / 16,         // model units -> blocks
   // Button centers in model units (same numbers as the 3D model)
   buttons: [
     { stat: "str", x: -8.25, y: -5.75 },
     { stat: "agi", x: 0, y: -5.75 },
     { stat: "int", x: 8.25, y: -5.75 },
+    // Info panels: tap them to read your XP (the middle of the panel works best)
+    { stat: "pxp", x: -6.25, y: -1.8 },
+    { stat: "sxp", x: 6.25, y: -1.8 },
   ],
 };
 
-const screens = new Map();       // player id -> { player, entity, buttons: [{stat, entity}] }
+const screens = new Map();       // player id -> { player, entity, buttons, anchor }
 const buttonLookup = new Map();  // button entity id -> { playerId, stat }
 const lastToggle = new Map();    // player id -> tick
 const lastTap = new Map();       // player id -> tick
+const lastPress = new Map();     // player id -> tick
 
 // Works whether isValid is a property or a method in this API version
 function alive(obj) {
@@ -46,20 +59,28 @@ function alive(obj) {
   }
 }
 
-function targetFor(player) {
+// Where the screen should sit: straight ahead (left/right only), at eye level
+function anchorFor(player) {
   const head = player.getHeadLocation();
   const dir = player.getViewDirection();
-
-  let rx = -dir.z;
-  let rz = dir.x;
-  const len = Math.hypot(rx, rz) || 1;
-  rx /= len;
-  rz /= len;
-
+  let hx = dir.x;
+  let hz = dir.z;
+  let len = Math.hypot(hx, hz);
+  if (len < 0.001) {
+    // looking straight up or down: use the body direction instead
+    const yaw = (player.getRotation().y * Math.PI) / 180;
+    hx = -Math.sin(yaw);
+    hz = Math.cos(yaw);
+    len = 1;
+  }
+  hx /= len;
+  hz /= len;
+  const rx = -hz;
+  const rz = hx;
   return {
-    x: head.x + dir.x * SCREEN_CONFIG.distance + rx * SCREEN_CONFIG.rightOffset,
-    y: head.y + dir.y * SCREEN_CONFIG.distance + SCREEN_CONFIG.upOffset,
-    z: head.z + dir.z * SCREEN_CONFIG.distance + rz * SCREEN_CONFIG.rightOffset,
+    x: head.x + hx * SCREEN_CONFIG.distance + rx * SCREEN_CONFIG.rightOffset,
+    y: head.y + SCREEN_CONFIG.upOffset,
+    z: head.z + hz * SCREEN_CONFIG.distance + rz * SCREEN_CONFIG.rightOffset,
   };
 }
 
@@ -80,7 +101,7 @@ function buttonPosition(center, head, b) {
   const U = SCREEN_CONFIG.unit;
   return {
     x: center.x + rx * b.x * U,
-    y: center.y + b.y * U - SCREEN_CONFIG.hitboxSize / 2,
+    y: center.y + b.y * U - SCREEN_CONFIG.hitboxHeight / 2,
     z: center.z + rz * b.x * U,
   };
 }
@@ -97,6 +118,7 @@ function closeScreen(playerId) {
   const s = screens.get(playerId);
   if (!s) return;
   removeEntity(s.entity);
+  removeEntity(s.shield);
   for (const b of s.buttons) {
     try {
       buttonLookup.delete(b.entity.id);
@@ -111,18 +133,23 @@ function closeScreen(playerId) {
 function openScreen(player) {
   const dim = player.dimension;
   const head = player.getHeadLocation();
-  const pos = targetFor(player);
+  const anchor = anchorFor(player);
 
-  const entity = dim.spawnEntity(SCREEN_ID, pos);
-  entity.teleport(pos, { facingLocation: head });
+  const entity = dim.spawnEntity(SCREEN_ID, anchor);
+  entity.teleport(anchor, { facingLocation: head });
 
   const buttons = [];
   for (const b of SCREEN_CONFIG.buttons) {
-    const be = dim.spawnEntity(BUTTON_ID, buttonPosition(pos, head, b));
+    const be = dim.spawnEntity(BUTTON_ID, buttonPosition(anchor, head, b));
     buttonLookup.set(be.id, { playerId: player.id, stat: b.stat });
     buttons.push({ stat: b.stat, entity: be });
   }
-  screens.set(player.id, { player, entity, buttons });
+  // The System awakens: shockwave on the ground, shield around you
+  triggerBlast(player);
+  const shield = spawnShield(player);
+  applyGuardEffects(player);
+
+  screens.set(player.id, { player, entity, buttons, anchor, shield });
 }
 
 function toggleScreen(player) {
@@ -135,7 +162,12 @@ function toggleScreen(player) {
   lastToggle.set(player.id, now);
 
   try {
-    if (screens.has(player.id)) {
+    const s = screens.get(player.id);
+    if (s && player.isSneaking) {
+      // Crouch + Orb: bring the screen back in front of you
+      s.anchor = anchorFor(player);
+      player.playSound("beacon.power_select");
+    } else if (s) {
       closeScreen(player.id);
       player.playSound("beacon.deactivate");
     } else {
@@ -154,14 +186,26 @@ world.afterEvents.itemUse.subscribe((event) => {
   system.runTimeout(() => toggleScreen(player), 2);
 });
 
-// ---------- Touching a button ----------
-const lastPress = new Map(); // player id -> tick
-
+// ---------- Touching / aiming at a button ----------
 function pressButton(player, stat) {
   const now = system.currentTick;
   const lp = lastPress.get(player.id);
   if (lp !== undefined && now - lp < SCREEN_CONFIG.tapCooldownTicks) return;
   lastPress.set(player.id, now);
+
+  // Info panels: show XP, nothing is spent
+  if (stat === "pxp") {
+    const level = getLevel(player);
+    const need = level >= XP_CONFIG.maxLevel ? "MAX" : xpNeeded(level);
+    player.playSound("random.click");
+    player.onScreenDisplay.setActionBar(`§bPlayer XP §f${getXp(player)}/${need}  §8|  §eLevel §f${level}`);
+    return;
+  }
+  if (stat === "sxp") {
+    player.playSound("random.orb");
+    player.onScreenDisplay.setActionBar(`§dSystem XP §f${getSystemXp(player)}  §8|  §7for System features, coming later`);
+    return;
+  }
 
   const label = STAT_LABELS[stat];
   const result = spendPoint(player, stat);
@@ -191,7 +235,7 @@ function handleTap(player, target) {
   }
 }
 
-// A touch tap can arrive as an "interact" or as a "hit", so listen for both
+// A tap or crosshair press can arrive as an "interact" or as a "hit", so listen for both
 world.afterEvents.playerInteractWithEntity.subscribe((event) => {
   handleTap(event.player, event.target);
 });
@@ -203,7 +247,7 @@ world.afterEvents.entityHitEntity.subscribe((event) => {
   }
 });
 
-// ---------- Every tick: glide the screen and its touch targets ----------
+// ---------- Every tick: keep the screen and its touch targets in place ----------
 system.runInterval(() => {
   for (const [id, s] of screens) {
     const buttonsAlive = s.buttons.every((b) => alive(b.entity));
@@ -213,22 +257,36 @@ system.runInterval(() => {
     }
     try {
       const head = s.player.getHeadLocation();
-      const target = targetFor(s.player);
+
+      // The screen stays put. If you walk away from it, it comes back in front of you.
+      const away = Math.hypot(head.x - s.anchor.x, head.z - s.anchor.z);
+      const vert = Math.abs(head.y - s.anchor.y);
+      if (away > SCREEN_CONFIG.leashDistance || vert > SCREEN_CONFIG.leashHeight) {
+        s.anchor = anchorFor(s.player);
+      }
+
       const cur = s.entity.location;
-      const dist = Math.hypot(target.x - cur.x, target.y - cur.y, target.z - cur.z);
+      const dist = Math.hypot(s.anchor.x - cur.x, s.anchor.y - cur.y, s.anchor.z - cur.z);
       const k = dist > SCREEN_CONFIG.snapDistance ? 1 : SCREEN_CONFIG.smoothing;
       const dimension = s.player.dimension;
 
-      const next = {
-        x: cur.x + (target.x - cur.x) * k,
-        y: cur.y + (target.y - cur.y) * k,
-        z: cur.z + (target.z - cur.z) * k,
-      };
+      const next = dist < 0.005
+        ? { x: s.anchor.x, y: s.anchor.y, z: s.anchor.z }
+        : {
+            x: cur.x + (s.anchor.x - cur.x) * k,
+            y: cur.y + (s.anchor.y - cur.y) * k,
+            z: cur.z + (s.anchor.z - cur.z) * k,
+          };
       s.entity.teleport(next, { dimension, facingLocation: head });
 
       for (let i = 0; i < s.buttons.length; i++) {
         s.buttons[i].entity.teleport(buttonPosition(next, head, SCREEN_CONFIG.buttons[i]), { dimension });
       }
+
+      // Shield follows you; its protection is refreshed twice a second
+      if (alive(s.shield)) followShield(s.shield, s.player);
+      else if (system.currentTick % 20 === 0) s.shield = spawnShield(s.player);
+      if (system.currentTick % 10 === 0) applyGuardEffects(s.player);
     } catch (e) {
       console.warn(`Screen follow error: ${e}`);
     }
@@ -237,9 +295,10 @@ system.runInterval(() => {
 
 // ---------- Cleanup: remove leftovers (restarts, crashes) ----------
 system.runInterval(() => {
-  const tracked = new Set();
+  const tracked = trackedBlastIds();
   for (const s of screens.values()) {
     try {
+      if (s.shield) tracked.add(s.shield.id);
       tracked.add(s.entity.id);
       for (const b of s.buttons) tracked.add(b.entity.id);
     } catch (e) {
@@ -247,7 +306,7 @@ system.runInterval(() => {
     }
   }
   for (const dimId of ["overworld", "nether", "the_end"]) {
-    for (const type of [SCREEN_ID, BUTTON_ID]) {
+    for (const type of [SCREEN_ID, BUTTON_ID, SHIELD_ID, BLAST_ID]) {
       try {
         for (const e of world.getDimension(dimId).getEntities({ type })) {
           if (!tracked.has(e.id)) e.remove();
