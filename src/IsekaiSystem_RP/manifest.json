@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Isekai System RP - Step 1.2",
+    "description": "Look of the System Screen and System Orb.",
+    "uuid": "b4841a2e-2066-4f8c-bc95-cd372d678c96",
+    "version": [
+      1,
+      2,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5c0565f9-f18c-4ade-8cb0-32991a1ca9cd",
+      "version": [
+        1,
+        2,
+        0
+      ]
+    }
+  ]
+}
