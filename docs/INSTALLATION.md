@@ -1,6 +1,6 @@
 # Installation
 
-## Import the packaged add-on
+## Latest accepted package\n\nUse `releases/IsekaiSystem_Step2c.mcaddon` for v1.9.0 (Step 2c). Keep the Behavior Pack and Resource Pack from the same release; do not mix pack versions.\n\n## Import the packaged add-on
 
 1. Download the original .mcaddon archive from the releases directory.
 2. Open the file with Minecraft Bedrock.
@@ -19,7 +19,7 @@
 
 ## Requirements
 
-- Minecraft Bedrock Edition 1.26.x
+- Minecraft Bedrock Edition 1.26.60 or later
 - @minecraft/server 2.10.0
 - @minecraft/server-ui 2.2.0
 

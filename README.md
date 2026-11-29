@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="Minecraft Bedrock" src="https://img.shields.io/badge/Minecraft_Bedrock-1.26.x-42A047?style=for-the-badge&logo=minecraft&logoColor=white" />
-  <img alt="Latest version" src="https://img.shields.io/badge/Latest_version-1.8.1-6C63FF?style=for-the-badge" />
+  <img alt="Latest version" src="https://img.shields.io/badge/Latest_version-1.9.0-6C63FF?style=for-the-badge" />
   <img alt="Language" src="https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222" />
   <img alt="Repository" src="https://img.shields.io/badge/Repository-Private-555?style=for-the-badge&logo=github" />
 </p>
@@ -25,7 +25,7 @@ The project is developed as paired Behavior Pack and Resource Pack modules.
 
 | Detail | Value |
 |---|---|
-| Latest accepted version | **1.8.1** |
+| Latest accepted version | **1.9.0 (Step 2c)** |
 | Development step | Step 2 |
 | Target platform | Minecraft Bedrock Edition 1.26.x |
 | Script API | @minecraft/server 2.10.0 |
@@ -38,7 +38,7 @@ The project is developed as paired Behavior Pack and Resource Pack modules.
 - **Progression:** stats, points, XP and level-related logic.
 - **Blessing and guardian mechanics:** supporting scripts and visual effects.
 - **Cinematic abilities:** camera sequences, shockwave and ground-wave visuals.
-- **Return By Death:** checkpoint saving, rewind flow, shadow hands, rewind clock and panic state.
+- **Return By Death:** checkpoint saving, rewind flow, shadow hands, rewind clock, void entity, blood-drip effect, breathing/panic/rewind audio and post-rewind states.
 - **Developer test events:** script events for testing and resetting systems.
 
 See the [changelog](CHANGELOG.md) and [command reference](docs/COMMANDS.md) for details.
@@ -63,7 +63,7 @@ For source builds, follow [BUILD.md](BUILD.md).
 
 | Version | Development step | Snapshot |
 |---|---|---|
-| [v1.8.1](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.8.1) | Step 2 | Return By Death systems |
+| **v1.9.0** | Step 2c | RBD void visuals, blood-drip particle and expanded audio |\n| [v1.8.1](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.8.1) | Step 2 | Return By Death foundations |
 | [v1.7](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.7) | Step 1.7 | Cinematic wave additions |
 | [v1.5](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.5) | Step 1.5 | Guardian and blast additions |
 | [v1.3](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.3) | Step 1.3 | Stats and system UI additions |
