@@ -122,6 +122,11 @@
         cinematicCaptions.forEach((caption, index) => {
           caption.classList.toggle('is-active', index === chapter);
         });
+        const readout = cinematic.querySelector('.descent-readout');
+        if (readout) readout.textContent = 'FRAGMENT ' + String(chapter + 1).padStart(2, '0') + ' / ' + String(cinematicCaptions.length).padStart(2, '0');
+        cinematic.querySelectorAll('.descent-track i').forEach((segment, index) => {
+          segment.classList.toggle('is-current', index === chapter);
+        });
       }
     };
 
