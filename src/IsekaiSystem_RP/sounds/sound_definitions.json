@@ -3,13 +3,110 @@
   "sound_definitions": {
     "isekai.rbd.panic": {
       "category": "ui",
-      "max_distance": 48,
-      "sounds": [ { "name": "sounds/rbd/panic", "stream": true, "volume": 1.0 } ]
+      "sounds": [
+        {
+          "name": "sounds/rbd/panic",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
     },
     "isekai.rbd.rewind": {
       "category": "ui",
-      "max_distance": 48,
-      "sounds": [ { "name": "sounds/rbd/rewind", "volume": 1.0 } ]
+      "sounds": [
+        {
+          "name": "sounds/rbd/rewind",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "isekai.rbd.void": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/rbd/void",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "isekai.rbd.sting": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/rbd/sting",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "isekai.rbd.breath.f": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/rbd/breath_f0",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/rbd/breath_f1",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/rbd/breath_f2",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "isekai.rbd.breath.m": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/rbd/breath_m0",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/rbd/breath_m1",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/rbd/breath_m2",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "isekai.rbd.breath.s": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/rbd/breath_s0",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/rbd/breath_s1",
+          "volume": 1.0,
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
     }
   }
 }

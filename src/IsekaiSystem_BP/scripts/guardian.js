@@ -48,6 +48,7 @@ const ALWAYS_SKIP = [
   "isekai:system_wave",
   "isekai:rbd_hands",
   "isekai:rbd_clock",
+  "isekai:rbd_void",
 ];
 
 const KEY_BLAST_AT = "sys_blast_at";

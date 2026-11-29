@@ -1,6 +1,6 @@
 import { world, system } from "@minecraft/server";
 import { releaseCamera } from "./cinematic.js";
-import { isRbdBusy, trackedIds as rbdTracked, RBD_HANDS_ID, RBD_CLOCK_ID } from "./rbdstate.js";
+import { isRbdBusy, trackedIds as rbdTracked, RBD_HANDS_ID, RBD_CLOCK_ID, RBD_VOID_ID } from "./rbdstate.js";
 import { STAT_LABELS, getStat, getPoints, spendPoint } from "./stats.js";
 import { XP_CONFIG, getLevel, getXp, xpNeeded, getSystemXp } from "./progress.js";
 import {
@@ -313,7 +313,7 @@ system.runInterval(() => {
     }
   }
   for (const dimId of ["overworld", "nether", "the_end"]) {
-    for (const type of [SCREEN_ID, BUTTON_ID, SHIELD_ID, BLAST_ID, WAVE_ID, RBD_HANDS_ID, RBD_CLOCK_ID]) {
+    for (const type of [SCREEN_ID, BUTTON_ID, SHIELD_ID, BLAST_ID, WAVE_ID, RBD_HANDS_ID, RBD_CLOCK_ID, RBD_VOID_ID]) {
       try {
         for (const e of world.getDimension(dimId).getEntities({ type })) {
           if (!tracked.has(e.id)) e.remove();

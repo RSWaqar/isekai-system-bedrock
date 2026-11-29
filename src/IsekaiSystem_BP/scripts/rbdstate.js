@@ -1,6 +1,7 @@
 // Shared Return By Death state (kept tiny so other scripts can import it without loops)
 export const RBD_HANDS_ID = "isekai:rbd_hands";
 export const RBD_CLOCK_ID = "isekai:rbd_clock";
+export const RBD_VOID_ID = "isekai:rbd_void";
 
 export const busy = new Set();     // players inside the death/rewind cinematic
 export const calming = new Set();  // players in the panic state afterwards

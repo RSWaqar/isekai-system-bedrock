@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.9.0 (2026-11-29)
+Step: Step 2c — accepted snapshot
+
+- Added the RBD Void entity and its resource-pack entity definition, geometry, and texture.
+- Added the blood-drip particle and texture.
+- Added RBD breathing, void, sting, panic, and rewind audio assets and sound definitions.
+- Updated the Behavior Pack and Resource Pack to version 1.9.0.
+- Preserved all fixed pack UUIDs and the Minecraft Bedrock 1.26.60 minimum engine requirement.
+- Recorded the accepted `.mcaddon` package at `releases/IsekaiSystem_Step2c.mcaddon`.
+
 ## v1.8.1 (2026-11-29)
 Step: Step 2
 
