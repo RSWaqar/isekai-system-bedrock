@@ -63,7 +63,7 @@ For source builds, follow [BUILD.md](BUILD.md).
 
 | Version | Development step | Snapshot |
 |---|---|---|
-| **v1.9.0** | Step 2c | RBD void visuals, blood-drip particle and expanded audio |\n| [v1.8.1](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.8.1) | Step 2 | Return By Death foundations |
+| [v1.9.0](https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0) | Step 2c | RBD void visuals, blood-drip particle and expanded audio |\n| [v1.8.1](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.8.1) | Step 2 | Return By Death foundations |
 | [v1.7](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.7) | Step 1.7 | Cinematic wave additions |
 | [v1.5](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.5) | Step 1.5 | Guardian and blast additions |
 | [v1.3](https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.3) | Step 1.3 | Stats and system UI additions |
