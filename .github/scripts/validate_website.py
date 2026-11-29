@@ -50,7 +50,7 @@ for relative in sorted(set(parser.local_files)):
         errors.append("Missing or unsafe local asset: " + relative)
 
 css = CSS_FILE.read_text(encoding="utf-8")
-for raw_url in re.findall(r"url\\(\\s*['\\\"]?([^'\\\")]+)", css):
+for raw_url in re.findall(r"""url\(\s*["']?([^"')]+)["']?\s*\)""", css):
     value = raw_url.strip()
     if not value or value.startswith(("data:", "http://", "https://", "#")):
         continue
@@ -59,7 +59,7 @@ for raw_url in re.findall(r"url\\(\\s*['\\\"]?([^'\\\")]+)", css):
         errors.append("Missing CSS asset: " + value)
 
 if errors:
-    print("\\n".join("ERROR: " + item for item in errors))
+    print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
 
 print("Website checks passed.")
