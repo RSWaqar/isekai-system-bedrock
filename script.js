@@ -209,7 +209,7 @@
 
     const volumeLevel = () => Math.max(0, Math.min(1, Number(soundVolume.value) / 100));
     const trackPath = (name) => 'assets/audio/' + encodeURIComponent(name);
-    const trackName = (name) => name.replace(/^\\d+\\s*-\\s*/, '').replace(/\\s*\\[[^\\]]+\\]\\.mp3$/i, '');
+    const trackName = (name) => name.replace(/^[0-9]+\s*-\s*/, '').replace(/\s*\[[^\]]+\]\.mp3$/i, '');
 
     const updateSoundUI = () => {
       soundConsole.classList.toggle('is-playing', soundEnabled && !music.paused);
