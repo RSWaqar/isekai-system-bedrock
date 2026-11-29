@@ -1,0 +1,47 @@
+name: Validate website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "script.js"
+      - "assets/concept/**"
+      - ".github/scripts/validate_website.py"
+      - ".github/workflows/validate-website.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "script.js"
+      - "assets/concept/**"
+      - ".github/scripts/validate_website.py"
+      - ".github/workflows/validate-website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Check presentation files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate website assets and anchors
+        run: python .github/scripts/validate_website.py
+      - name: Check JavaScript syntax
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --check script.js

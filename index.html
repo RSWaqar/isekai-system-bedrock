@@ -1,29 +1,238 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#120303"><meta name="color-scheme" content="dark"><meta name="description" content="ISEKAI SYSTEM — a dark-fantasy Minecraft Bedrock RPG experience. Enter another world."><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="ISEKAI SYSTEM — Bound by the System"><meta property="og:description" content="A dark-fantasy Minecraft Bedrock RPG experience. Enter another world."><meta property="og:url" content="https://rswaqar.github.io/isekai-system-bedrock/"><meta property="og:image" content="https://rswaqar.github.io/isekai-system-bedrock/assets/concept/isekai-cinematic-scroll.png"><meta name="twitter:card" content="summary_large_image">
-<title>ISEKAI SYSTEM — Bound by the System</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09050d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="ISEKAI SYSTEM is a dark-fantasy Minecraft Bedrock RPG add-on. Enter another world, explore its systems and discover the v1.9.0 release.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ISEKAI SYSTEM | Bound by the System">
+  <meta property="og:description" content="A dark-fantasy Minecraft Bedrock RPG experience. Your next world is waiting.">
+  <meta property="og:url" content="https://rswaqar.github.io/isekai-system-bedrock/">
+  <meta property="og:image" content="https://rswaqar.github.io/isekai-system-bedrock/assets/concept/1795943367223.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ISEKAI SYSTEM | Bound by the System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<div class="horror-intro" id="horrorIntro" aria-label="System awakening"><div class="intro-static"></div><div class="intro-content"><p class="intro-kicker">UNKNOWN ENTITY // CONNECTION FORCED</p><p class="death-title">YOU DIED.</p><p class="death-subtitle">But death was not the end.</p><div class="intro-divider"></div><p class="bound-line">YOU ARE NOW<br><strong>BOUND BY THE SYSTEM.</strong></p><div class="system-warning"><span>[ SYSTEM WARNING ]</span><p>DO NOT CLOSE THIS WINDOW.</p><small>Your soul has already been registered.</small></div><button class="accept-button" id="acceptSystem" type="button">[ ACCEPT YOUR FATE ]</button><p class="intro-foot">THERE IS NO RETURN TO YOUR PREVIOUS WORLD</p></div><div class="intro-scanlines"></div></div><canvas class="blood-particles" id="bloodParticles" aria-hidden="true"></canvas><canvas class="blood-rain" id="bloodRain" aria-hidden="true"></canvas><div class="liquid-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div><div class="ambient-vignette"></div><div class="noise"></div><div class="progress-line"></div><div class="pointer-glow"></div>
-<header class="topbar"><a class="brand" href="#top"><span class="brand-mark">I</span><span>ISEKAI<span class="muted">SYSTEM</span></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav><a href="#systems">SYSTEMS</a><a href="#awakening">AWAKENING</a><a href="#descent">DESCENT</a><a href="#journey">CHRONICLE</a><a href="#docs">ARCHIVES</a></nav><a class="top-cta" href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">GET v1.9.0 ↗</a></header>
-<main id="top">
-<section class="hero"><div class="hero-art"></div><div class="hero-vignette"></div><div class="hero-grid"></div><div class="hero-content reveal"><div class="eyebrow"><i></i> MINECRAFT BEDROCK // RPG EXPANSION</div><p class="pretitle">YOU WERE NEVER MEANT TO WAKE UP.</p><h1>THE SYSTEM<br>HAS <em>CLAIMED YOU</em><span class="cursor">_</span></h1><p class="hero-copy">You crossed the line between life and death. Something noticed. Something chose you. Your old life is no longer yours.</p><div class="hero-actions"><a class="button primary" href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">ENTER THE SYSTEM <b>↗</b></a><a class="button ghost" href="#systems">DISCOVER THE WORLD <b>↓</b></a></div><div class="hero-meta"><span><b>01.9.0</b> LATEST SNAPSHOT</span><span><b>BEDROCK</b> PLATFORM</span><span><b>STEP 2C</b> CURRENT ARC</span></div></div><div class="floating-card"><span class="tiny-label">SYSTEM CONNECTION</span><strong>ESTABLISHED</strong><div class="meter"><i></i></div><small>WE HAVE BEEN EXPECTING YOU.</small><div class="card-corner"></div></div><div class="hero-side">異世界 // ANOTHER WORLD</div><div class="scroll-hint">SCROLL TO DESCEND <span>↓</span></div><div class="hero-coordinates">WORLD ID: 0001-A // LINK STABLE</div></section>
-<section id="descent" class="cinematic-scroll" aria-label="The descent into another world"><div class="cinematic-image-wrap"><img class="cinematic-image" src="assets/concept/isekai-cinematic-scroll.png" onerror="this.onerror=null;this.src='assets/concept/1795943367223.png'" alt="A vertical illustrated journey from a red sky through a hooded figure and a burning Minecraft world into darkness" fetchpriority="high"><div class="cinematic-shade"></div><div class="cinematic-caption caption-one"><span>01 / THE AWAKENING</span><h2>THE OLD WORLD<br>IS BEHIND YOU.</h2><p>You were not supposed to survive the crossing.</p></div><div class="cinematic-caption caption-two"><span>02 / THE SYSTEM</span><h2>YOUR FATE<br>IS NO LONGER YOURS.</h2><p>A presence has already marked your soul.</p></div><div class="cinematic-caption caption-three"><span>03 / THE DESCENT</span><h2>WELCOME TO<br>ANOTHER WORLD.</h2><p>Every step forward comes at a price.</p></div><div class="cinematic-end">SCROLL FURTHER // THE SYSTEM IS WATCHING</div></div></section><div class="ticker"><div class="ticker-track"><span>AWAKEN YOUR SYSTEM</span><b>✦</b><span>BREAK YOUR LIMITS</span><b>✦</b><span>DEATH IS A BEGINNING</span><b>✦</b><span>AWAKEN YOUR SYSTEM</span><b>✦</b><span>BREAK YOUR LIMITS</span><b>✦</b><span>DEATH IS A BEGINNING</span><b>✦</b></div></div>
-<section class="intro section-wrap reveal"><div class="section-index">01 / THE PREMISE</div><div><p class="eyebrow">NOT JUST ANOTHER ADD-ON</p><h2>ANOTHER WORLD.<br><em>ANOTHER YOU.</em></h2></div><p class="intro-copy">ISEKAI SYSTEM brings an RPG-style system into Minecraft Bedrock—pairing progression mechanics and system interfaces with cinematic abilities and a Return By Death sequence.</p></section>
-<section id="systems" class="systems section-wrap"><div class="section-head reveal"><div><div class="section-index">02 / SYSTEM MODULES</div><p class="eyebrow">CHOOSE YOUR PATH</p><h2>POWER HAS<br><em>A PRICE.</em></h2></div><p>Explore the systems documented in the accepted v1.9.0 source snapshot.</p></div><div class="card-grid">
-<article class="feature-card reveal" data-index="01"><div class="card-number">MODULE // 01</div><div class="glyph">◈</div><h3>THE SYSTEM</h3><p>In-world system screens, the system orb and an interface that frames your journey.</p><span class="card-foot">INTERFACE / INTERACTION</span><span class="card-watermark">01</span></article>
-<article class="feature-card reveal" data-index="02"><div class="card-number">MODULE // 02</div><div class="glyph">✧</div><h3>PROGRESSION</h3><p>Stats, points and XP/level-related logic form the foundation of character growth.</p><span class="card-foot">STATS / EXPERIENCE</span><span class="card-watermark">02</span></article>
-<article class="feature-card reveal" data-index="03"><div class="card-number">MODULE // 03</div><div class="glyph">⌁</div><h3>BLESSINGS</h3><p>Guardian mechanics, shockwaves, ground-wave effects and cinematic camera handling.</p><span class="card-foot">GUARDIAN / ABILITIES</span><span class="card-watermark">03</span></article>
-<article class="feature-card danger reveal" data-index="04"><div class="card-number">MODULE // 04</div><div class="glyph">◉</div><h3>RETURN BY DEATH</h3><p>Checkpoint snapshots, rewind flow, shadow hands, clock visuals, void atmosphere and panic audio.</p><span class="card-foot">CHECKPOINT / REWIND</span><span class="card-watermark">04</span></article></div></section>
-<section id="awakening" class="awakening"><div class="awakening-art"></div><div class="awakening-inner reveal"><div class="section-index">03 / THE AWAKENING</div><p class="eyebrow">A WORLD THAT REMEMBERS</p><h2>YOUR STORY<br>DOESN'T END<br><em>WHEN YOU DO.</em></h2><p>Some paths lead forward. Some lead back. The Return By Death sequence explores the moment between the two—checkpoint snapshots, rewind flow, shadow hands, a clock, and the void.</p><a class="text-link" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/FEATURES.md">EXPLORE THE FEATURE NOTES ↗</a></div><div class="awakening-stamp">RBD<br><small>STEP 2C</small></div></section>
-<section class="quote-band"><div class="quote-glow"></div><p class="eyebrow">THE WITCH'S WHISPER</p><blockquote>“THE SYSTEM<br>DOES NOT <em>FORGIVE.</em>”</blockquote><span>RETURN BY DEATH // STEP 2C</span></section>
-<section id="journey" class="timeline section-wrap"><div class="section-index">04 / DEVELOPMENT CHRONICLE</div><div class="section-head"><div><p class="eyebrow">THE JOURNEY SO FAR</p><h2>EVERY STEP<br>LEAVES A <em>TRACE.</em></h2></div><p>Accepted source snapshots preserved in the repository.</p></div><div class="timeline-list"><div class="time-row active reveal"><span>01.9.0</span><div><b>STEP 2C — RETURN BY DEATH EXPANSION</b><p>Void entity visuals, blood-drip particle and expanded breathing, panic, sting, void and rewind audio.</p></div><a href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">CURRENT ↗</a></div><div class="time-row reveal"><span>01.8.1</span><div><b>STEP 2 — RETURN BY DEATH FOUNDATIONS</b><p>Checkpoint and rewind foundations, shadow hands and clock presentation.</p></div><a href="https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.8.1">ARCHIVE ↗</a></div><div class="time-row reveal"><span>01.7</span><div><b>STEP 1.7 — CINEMATIC WAVES</b><p>Wave effects and cinematic additions.</p></div><a href="https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.7">ARCHIVE ↗</a></div><div class="time-row reveal"><span>01.5</span><div><b>STEP 1.5 — GUARDIAN & BLAST</b><p>Guardian and blast additions.</p></div><a href="https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.5">ARCHIVE ↗</a></div></div></section>
-<section id="docs" class="archives section-wrap"><div class="section-index">05 / KNOWLEDGE ARCHIVE</div><div class="section-head"><div><p class="eyebrow">THE MANUALS</p><h2>KNOW YOUR<br><em>SYSTEM.</em></h2></div><p>Guides, references and records for the current snapshot.</p></div><div class="doc-grid"><a href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/INSTALLATION.md" class="doc-card"><span>01 / START HERE</span><b>Installation guide</b><i>↗</i></a><a href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/FEATURES.md" class="doc-card"><span>02 / SYSTEM INDEX</span><b>Feature overview</b><i>↗</i></a><a href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/COMMANDS.md" class="doc-card"><span>03 / DEVELOPER TOOLS</span><b>Command reference</b><i>↗</i></a><a href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/ROADMAP.md" class="doc-card"><span>04 / WHAT'S NEXT</span><b>Development roadmap</b><i>↗</i></a><a href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/CHANGELOG.md" class="doc-card"><span>05 / RECORDS</span><b>Changelog</b><i>↗</i></a><a href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/BUILD.md" class="doc-card"><span>06 / FOR BUILDERS</span><b>Build instructions</b><i>↗</i></a></div></section>
-<section class="final-cta"><div class="cta-orbit orbit-one"></div><div class="cta-orbit orbit-two"></div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>THE SYSTEM<br><em>AWAITS.</em></h2><a class="button primary" href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">DOWNLOAD v1.9.0 <b>↗</b></a><p>For Minecraft Bedrock Edition 1.26.60+</p></section>
-</main><footer><a class="brand" href="#top"><span class="brand-mark">I</span><span>ISEKAI<span class="muted">SYSTEM</span></span></a><span>ANOTHER WORLD IS WAITING.</span><a href="https://github.com/RSWaqar/isekai-system-bedrock">SOURCE REPOSITORY ↗</a></footer>
-<script src="script.js" defer></script></body></html>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Isekai System home">
+      <span class="brand-mark" aria-hidden="true">I</span>
+      <span class="brand-name">ISEKAI<span> SYSTEM</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#systems">SYSTEMS</a>
+      <a href="#awakening">AWAKENING</a>
+      <a href="#descent">DESCENT</a>
+      <a href="#chronicle">CHRONICLE</a>
+      <a href="#archive">ARCHIVE</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">GET v1.9.0 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/concept/1795943367223.png" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="status-dot"></span> MINECRAFT BEDROCK · RPG EXPANSION</p>
+        <p class="hero-kicker">YOU WERE NEVER MEANT TO WAKE UP.</p>
+        <h1 id="hero-title">THE SYSTEM<br>HAS <em>CLAIMED YOU.</em></h1>
+        <p class="hero-description">You crossed the line between worlds. Something noticed. Something chose you. Your old life is no longer yours.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">ENTER THE SYSTEM <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="#systems">EXPLORE THE WORLD <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-meta" aria-label="Current project version">
+          <div><strong>v1.9.0</strong><span>LATEST RELEASE</span></div>
+          <div><strong>STEP 2C</strong><span>CURRENT ARC</span></div>
+          <div><strong>BEDROCK</strong><span>PLATFORM</span></div>
+        </div>
+      </div>
+      <aside class="system-panel" aria-label="System connection status">
+        <div class="panel-top"><span>WORLD LINK</span><span class="panel-signal">● ONLINE</span></div>
+        <p class="panel-label">SYSTEM CONNECTION</p>
+        <strong>ESTABLISHED</strong>
+        <div class="signal-track"><span></span></div>
+        <p class="panel-foot">WE HAVE BEEN EXPECTING YOU.</p>
+        <span class="panel-code">SYS / 0001-A</span>
+      </aside>
+      <a class="scroll-cue" href="#descent"><span class="scroll-line"></span> DESCEND INTO THE UNKNOWN</a>
+      <span class="hero-coordinate" aria-hidden="true">WORLD ID: 0001-A / LINK STABLE</span>
+    </section>
+
+    <section class="cinematic" id="descent" aria-label="A visual descent into another world">
+      <div class="cinematic-art">
+        <img class="cinematic-image" src="assets/concept/isekai-cinematic-scroll.png" alt="The illustrated Isekai journey, from a crimson sky into a mysterious world" loading="lazy" decoding="async">
+        <div class="cinematic-overlay" aria-hidden="true"></div>
+        <div class="cinematic-caption caption-start">
+          <span>01 / THE AWAKENING</span>
+          <h2>THE OLD WORLD<br>IS BEHIND YOU.</h2>
+          <p>You were not supposed to survive the crossing.</p>
+        </div>
+        <div class="cinematic-caption caption-middle">
+          <span>02 / THE SYSTEM</span>
+          <h2>YOUR FATE<br>IS NO LONGER YOURS.</h2>
+          <p>A presence has already marked your soul.</p>
+        </div>
+        <div class="cinematic-caption caption-end">
+          <span>03 / THE DESCENT</span>
+          <h2>WELCOME TO<br>ANOTHER WORLD.</h2>
+          <p>Every step forward comes at a price.</p>
+        </div>
+        <p class="cinematic-signoff">SCROLL FURTHER · THE SYSTEM IS WATCHING</p>
+      </div>
+    </section>
+
+    <div class="signal-ticker" aria-label="Awaken your system. Break your limits. Death is a beginning.">
+      <div class="ticker-track" aria-hidden="true">
+        <span>AWAKEN YOUR SYSTEM</span><b>✦</b><span>BREAK YOUR LIMITS</span><b>✦</b><span>DEATH IS A BEGINNING</span><b>✦</b>
+        <span>AWAKEN YOUR SYSTEM</span><b>✦</b><span>BREAK YOUR LIMITS</span><b>✦</b><span>DEATH IS A BEGINNING</span><b>✦</b>
+      </div>
+    </div>
+
+    <section class="intro section-shell reveal">
+      <p class="section-index">01 / THE PREMISE</p>
+      <div class="intro-heading">
+        <p class="eyebrow">NOT JUST ANOTHER ADD-ON</p>
+        <h2>ANOTHER WORLD.<br><em>ANOTHER YOU.</em></h2>
+      </div>
+      <p class="intro-copy">ISEKAI SYSTEM brings an RPG-style system into Minecraft Bedrock. It combines in-world interfaces, progression mechanics, cinematic abilities and a Return By Death sequence.</p>
+    </section>
+
+    <section class="systems section-shell" id="systems">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-index">02 / SYSTEM MODULES</p>
+          <p class="eyebrow">CHOOSE YOUR PATH</p>
+          <h2>POWER HAS<br><em>A PRICE.</em></h2>
+        </div>
+        <p class="section-aside">Explore the systems documented in the accepted v1.9.0 source snapshot.</p>
+      </div>
+      <div class="module-grid">
+        <article class="module-card reveal">
+          <span class="module-number">MODULE / 01</span><span class="module-glyph" aria-hidden="true">◈</span>
+          <h3>THE SYSTEM</h3>
+          <p>In-world system screens, the system orb and an interface that frames your journey.</p>
+          <span class="module-foot">INTERFACE · INTERACTION</span><span class="module-watermark" aria-hidden="true">01</span>
+        </article>
+        <article class="module-card reveal">
+          <span class="module-number">MODULE / 02</span><span class="module-glyph" aria-hidden="true">✧</span>
+          <h3>PROGRESSION</h3>
+          <p>Stats, points and XP or level-related logic form the foundation of character growth.</p>
+          <span class="module-foot">STATS · EXPERIENCE</span><span class="module-watermark" aria-hidden="true">02</span>
+        </article>
+        <article class="module-card reveal">
+          <span class="module-number">MODULE / 03</span><span class="module-glyph" aria-hidden="true">⌁</span>
+          <h3>BLESSINGS</h3>
+          <p>Guardian mechanics, shockwaves, ground-wave effects and cinematic camera handling.</p>
+          <span class="module-foot">GUARDIAN · ABILITIES</span><span class="module-watermark" aria-hidden="true">03</span>
+        </article>
+        <article class="module-card module-danger reveal">
+          <span class="module-number">MODULE / 04</span><span class="module-glyph" aria-hidden="true">◉</span>
+          <h3>RETURN BY DEATH</h3>
+          <p>Checkpoint snapshots, rewind flow, shadow hands, clock visuals, void atmosphere and panic audio.</p>
+          <span class="module-foot">CHECKPOINT · REWIND</span><span class="module-watermark" aria-hidden="true">04</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="awakening" id="awakening">
+      <div class="awakening-backdrop" aria-hidden="true"></div>
+      <div class="awakening-content reveal">
+        <p class="section-index">03 / THE AWAKENING</p>
+        <p class="eyebrow">A WORLD THAT REMEMBERS</p>
+        <h2>YOUR STORY<br>DOESN'T END<br><em>WHEN YOU DO.</em></h2>
+        <p>Some paths lead forward. Some lead back. The Return By Death sequence explores the moment between the two, with checkpoint snapshots, rewind flow, shadow hands, a clock and the void.</p>
+        <a class="text-link" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/FEATURES.md">EXPLORE THE FEATURE NOTES <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="awakening-stamp" aria-hidden="true">RBD<span>STEP 2C</span></div>
+    </section>
+
+    <section class="quote-section">
+      <p class="eyebrow">THE WITCH'S WHISPER</p>
+      <blockquote>“THE SYSTEM<br>DOES NOT <em>FORGIVE.</em>”</blockquote>
+      <span>RETURN BY DEATH / STEP 2C</span>
+    </section>
+
+    <section class="chronicle section-shell" id="chronicle">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-index">04 / DEVELOPMENT CHRONICLE</p>
+          <p class="eyebrow">THE JOURNEY SO FAR</p>
+          <h2>EVERY STEP<br>LEAVES A <em>TRACE.</em></h2>
+        </div>
+        <p class="section-aside">Accepted source snapshots preserved in the repository.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-row current reveal">
+          <span class="timeline-version">v1.9.0</span>
+          <div><h3>STEP 2C · RETURN BY DEATH EXPANSION</h3><p>Void entity visuals, blood-drip particle and expanded breathing, panic, sting, void and rewind audio.</p></div>
+          <a href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">CURRENT <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="timeline-row reveal">
+          <span class="timeline-version">v1.8.1</span>
+          <div><h3>STEP 2 · RETURN BY DEATH FOUNDATIONS</h3><p>Checkpoint and rewind foundations, shadow hands and clock presentation.</p></div>
+          <a href="https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.8.1">ARCHIVE <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="timeline-row reveal">
+          <span class="timeline-version">v1.7</span>
+          <div><h3>STEP 1.7 · CINEMATIC WAVES</h3><p>Wave effects and cinematic additions.</p></div>
+          <a href="https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.7">ARCHIVE <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="timeline-row reveal">
+          <span class="timeline-version">v1.5</span>
+          <div><h3>STEP 1.5 · GUARDIAN &amp; BLAST</h3><p>Guardian and blast additions.</p></div>
+          <a href="https://github.com/RSWaqar/isekai-system-bedrock/tree/v1.5">ARCHIVE <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="archive section-shell" id="archive">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-index">05 / KNOWLEDGE ARCHIVE</p>
+          <p class="eyebrow">THE MANUALS</p>
+          <h2>KNOW YOUR<br><em>SYSTEM.</em></h2>
+        </div>
+        <p class="section-aside">Guides, references and records for the current snapshot.</p>
+      </div>
+      <div class="archive-grid">
+        <a class="archive-card reveal" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/INSTALLATION.md"><span>01 / START HERE</span><strong>Installation guide</strong><i aria-hidden="true">↗</i></a>
+        <a class="archive-card reveal" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/FEATURES.md"><span>02 / SYSTEM INDEX</span><strong>Feature overview</strong><i aria-hidden="true">↗</i></a>
+        <a class="archive-card reveal" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/COMMANDS.md"><span>03 / DEVELOPER TOOLS</span><strong>Command reference</strong><i aria-hidden="true">↗</i></a>
+        <a class="archive-card reveal" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/docs/ROADMAP.md"><span>04 / WHAT'S NEXT</span><strong>Development roadmap</strong><i aria-hidden="true">↗</i></a>
+        <a class="archive-card reveal" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/CHANGELOG.md"><span>05 / RECORDS</span><strong>Changelog</strong><i aria-hidden="true">↗</i></a>
+        <a class="archive-card reveal" href="https://github.com/RSWaqar/isekai-system-bedrock/blob/main/BUILD.md"><span>06 / FOR BUILDERS</span><strong>Build instructions</strong><i aria-hidden="true">↗</i></a>
+      </div>
+    </section>
+
+    <section class="final-call">
+      <div class="call-orbit orbit-a" aria-hidden="true"></div><div class="call-orbit orbit-b" aria-hidden="true"></div>
+      <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+      <h2>THE SYSTEM<br><em>AWAITS.</em></h2>
+      <a class="button button-primary" href="https://github.com/RSWaqar/isekai-system-bedrock/releases/tag/v1.9.0">DOWNLOAD v1.9.0 <span aria-hidden="true">↗</span></a>
+      <p class="call-note">For Minecraft Bedrock Edition · See release notes for requirements.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="brand-mark" aria-hidden="true">I</span><span class="brand-name">ISEKAI<span> SYSTEM</span></span></a>
+    <span class="footer-line">ANOTHER WORLD IS WAITING.</span>
+    <a class="footer-link" href="https://github.com/RSWaqar/isekai-system-bedrock">SOURCE REPOSITORY <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
