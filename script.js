@@ -92,7 +92,7 @@
 
   if (cinematic && cinematicArt) {
     if (particleField && !reduceMotion) {
-      const particleCount = window.matchMedia('(max-width: 700px)').matches ? 12 : 20;
+      const particleCount = window.matchMedia('(max-width: 700px)').matches ? 16 : 30;
       for (let i = 0; i < particleCount; i += 1) {
         const particle = document.createElement('span');
         particle.className = 'cinematic-particle';
@@ -111,9 +111,11 @@
       const progress = Math.min(1, Math.max(0, -rect.top / range));
       const inView = rect.bottom > 0 && rect.top < window.innerHeight;
       cinematic.classList.toggle('is-active', inView);
+      cinematic.classList.toggle('is-breach', progress > 0.68);
+      cinematic.style.setProperty('--descent-progress', progress.toFixed(4));
 
-      // Pan through the enlarged artwork instead of shrinking it into a thumbnail.
-      cinematicArt.style.objectPosition = '50% ' + (16 + progress * 68).toFixed(1) + '%';
+      // The image stays full-screen while its crop travels through the artwork.
+      cinematicArt.style.objectPosition = '50% ' + (10 + progress * 80).toFixed(1) + '%';
 
       if (cinematicCaptions.length) {
         const chapter = Math.min(cinematicCaptions.length - 1, Math.floor(progress * cinematicCaptions.length));
@@ -133,6 +135,17 @@
       });
     }, { passive: true });
     window.addEventListener('resize', updateDescent, { passive: true });
+  }
+
+  // Let the visitor manually trigger a brief system breach.
+  const breachButton = document.querySelector('.descent-trigger');
+  if (breachButton && cinematic) {
+    breachButton.addEventListener('click', () => {
+      const active = breachButton.getAttribute('aria-pressed') !== 'true';
+      breachButton.setAttribute('aria-pressed', String(active));
+      breachButton.textContent = active ? 'SIGNAL ACCEPTED' : 'ACKNOWLEDGE';
+      cinematic.classList.toggle('manual-breach', active);
+    });
   }
 
   // Keep the cinematic captions readable with either portrait or landscape artwork.
