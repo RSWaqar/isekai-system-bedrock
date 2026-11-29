@@ -124,11 +124,11 @@
     };
 
     updateDescent();
+    let descentFrame = 0;
     window.addEventListener('scroll', () => {
-      if (progressFrame) return;
-      progressFrame = window.requestAnimationFrame(() => {
-        progressFrame = 0;
-        updateProgress();
+      if (descentFrame) return;
+      descentFrame = window.requestAnimationFrame(() => {
+        descentFrame = 0;
         updateDescent();
       });
     }, { passive: true });
