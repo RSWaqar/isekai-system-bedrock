@@ -1,6 +1,6 @@
 # ISEKAI SYSTEM
 
-<p align="center"><a href="https://rswaqar.github.io/isekai-system-bedrock/"><img src="assets/concept/1795943367223.png" alt="Isekai System — cinematic Minecraft Bedrock RPG concept" width="100%"></a></p>
+<p align="center"><a href="https://rswaqar.github.io/isekai-system-bedrock/"><img src="assets/cinematic/isekai-cinematic-scroll.webp" alt="Isekai System — cinematic Minecraft Bedrock RPG concept" width="100%"></a></p>
 
 <p align="center"><strong>A different world. A different set of rules.</strong><br>Progression · System interfaces · Cinematic abilities · Return By Death</p>
 
@@ -10,7 +10,7 @@
 
 ---
 
-## THE PREMISE
+## THE PREMISE\n\nExplore the [cinematic project experience](https://rswaqar.github.io/isekai-system-bedrock/) for the illustrated descent, project overview and release links.
 
 ISEKAI SYSTEM brings an RPG-style system into Minecraft Bedrock. It combines an in-game system interface with progression mechanics, visual abilities, and a Return By Death sequence.
 
