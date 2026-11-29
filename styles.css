@@ -118,3 +118,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #ff6973;outline-offset:4p
   .cinematic-end{font-size:7px;letter-spacing:1.4px;bottom:2.2%}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-image{will-change:auto}}
+
+
+/* MOBILE ARTWORK FIX: landscape fallback never receives three stacked absolute captions */
+@media(max-width:650px){
+  .cinematic-scroll.is-landscape-art .cinematic-image-wrap{width:100%;display:flex;flex-direction:column}
+  .cinematic-scroll.is-landscape-art .cinematic-image{width:100%;height:42svh;min-height:230px;max-height:360px;object-fit:cover;object-position:center}
+  .cinematic-scroll.is-landscape-art .cinematic-shade{height:42svh;min-height:230px;max-height:360px;bottom:auto;background:linear-gradient(180deg,transparent 50%,rgba(9,3,4,.82))}
+  .cinematic-scroll.is-landscape-art .cinematic-caption{position:relative;inset:auto;max-width:none;text-align:left;padding:25px 7vw 22px;background:linear-gradient(110deg,rgba(36,7,12,.92),rgba(12,4,6,.96));border-top:1px solid rgba(255,90,100,.18)}
+  .cinematic-scroll.is-landscape-art .cinematic-caption h2{font-size:clamp(27px,7vw,38px);margin:9px 0}
+  .cinematic-scroll.is-landscape-art .cinematic-caption p{max-width:100%;margin:0;font-size:12px}
+  .cinematic-scroll.is-landscape-art .cinematic-end{position:relative;inset:auto;padding:22px 12px;background:#090304;font-size:8px}
+}
+@media(max-width:380px){
+  .hero-actions{display:grid;grid-template-columns:1fr}
+  .hero-actions .button{justify-content:space-between}
+  .hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
