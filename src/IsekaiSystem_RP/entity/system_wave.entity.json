@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "isekai:system_wave",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/system_wave"
+      },
+      "geometry": {
+        "default": "geometry.system_wave"
+      },
+      "animations": {
+        "play": "animation.system_wave.play"
+      },
+      "scripts": {
+        "animate": [
+          "play"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

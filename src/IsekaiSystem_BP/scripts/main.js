@@ -5,7 +5,7 @@ import { addPoints, setPoints, clearStats, getStat, getPoints, STAT_KEYS, STAT_L
 import {
   XP_CONFIG, KEY_LEVEL, KEY_XP, getLevel, getXp, xpNeeded, xpForMob, getSystemXp, clearSystemXp,
 } from "./progress.js";
-import { setBlessingHandler } from "./guardian.js";
+import { setBlessingHandler, blastCooldownLeft, formatCooldown, clearBlastCooldown } from "./guardian.js";
 
 // =====================================================
 //  SETTINGS (tweak numbers here)
@@ -205,6 +205,10 @@ async function openStatus(player) {
       "§d-- BLESSING OF THE SYSTEM --",
       `§dSystem XP: §f${getSystemXp(player)}`,
       "§8Kept for new System features (coming later).",
+      "",
+      blastCooldownLeft(player) > 0
+        ? `§7Shockwave: §crecharging §f${formatCooldown(blastCooldownLeft(player))}`
+        : "§7Shockwave: §bready",
     ];
 
     const form = new ActionFormData()
@@ -318,6 +322,7 @@ system.afterEvents.scriptEventReceive.subscribe((event) => {
     player.setDynamicProperty(KEY_XP, undefined);
     clearStats(player);
     clearSystemXp(player);
+    clearBlastCooldown(player);
     startWelcome(player);
   } else if (event.id === "sys:test") {
     enqueue(player, {

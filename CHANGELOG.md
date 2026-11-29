@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.7 (2026-11-29)
+Step: Step 1.7
+
+- Added: 7
+- Changed: 8
+- Removed: 0
+- Added files:
+  - `IsekaiSystem_BP/entities/system_wave.json`
+  - `IsekaiSystem_BP/scripts/cinematic.js`
+  - `IsekaiSystem_RP/animations/system_wave.animation.json`
+  - `IsekaiSystem_RP/entity/system_wave.entity.json`
+  - `IsekaiSystem_RP/models/entity/system_wave.geo.json`
+  - `IsekaiSystem_RP/render_controllers/system_shield.render_controllers.json`
+  - `IsekaiSystem_RP/textures/entity/system_wave.png`
+- Changed files:
+  - `IsekaiSystem_BP/manifest.json`
+  - `IsekaiSystem_BP/scripts/guardian.js`
+  - `IsekaiSystem_BP/scripts/main.js`
+  - `IsekaiSystem_BP/scripts/screen.js`
+  - `IsekaiSystem_RP/entity/system_shield.entity.json`
+  - `IsekaiSystem_RP/manifest.json`
+  - `IsekaiSystem_RP/models/entity/system_shield.geo.json`
+  - `IsekaiSystem_RP/texts/en_US.lang`
+
 ## v1.5 (2026-11-29)
 Step: Step 1.5
 

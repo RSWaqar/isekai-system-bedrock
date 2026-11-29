@@ -1,8 +1,10 @@
 import { world, system } from "@minecraft/server";
+import { releaseCamera } from "./cinematic.js";
 import { STAT_LABELS, getStat, getPoints, spendPoint } from "./stats.js";
 import { XP_CONFIG, getLevel, getXp, xpNeeded, getSystemXp } from "./progress.js";
 import {
-  triggerBlast, spawnShield, followShield, applyGuardEffects, trackedBlastIds, SHIELD_ID, BLAST_ID,
+  tryBlast, blastCooldownLeft, formatCooldown, spawnShield, followShield, applyGuardEffects,
+  trackedBlastIds, SHIELD_ID, BLAST_ID, WAVE_ID,
 } from "./guardian.js";
 
 // =====================================================
@@ -144,8 +146,10 @@ function openScreen(player) {
     buttonLookup.set(be.id, { playerId: player.id, stat: b.stat });
     buttons.push({ stat: b.stat, entity: be });
   }
-  // The System awakens: shockwave on the ground, shield around you
-  triggerBlast(player);
+  // The System awakens: shield around you (always), shockwave only when it is recharged
+  if (!tryBlast(player)) {
+    player.onScreenDisplay.setActionBar(`§7Shockwave recharging §f${formatCooldown(blastCooldownLeft(player))}`);
+  }
   const shield = spawnShield(player);
   applyGuardEffects(player);
 
@@ -306,7 +310,7 @@ system.runInterval(() => {
     }
   }
   for (const dimId of ["overworld", "nether", "the_end"]) {
-    for (const type of [SCREEN_ID, BUTTON_ID, SHIELD_ID, BLAST_ID]) {
+    for (const type of [SCREEN_ID, BUTTON_ID, SHIELD_ID, BLAST_ID, WAVE_ID]) {
       try {
         for (const e of world.getDimension(dimId).getEntities({ type })) {
           if (!tracked.has(e.id)) e.remove();
@@ -323,6 +327,7 @@ world.afterEvents.entityDie.subscribe((event) => {
   try {
     if (event.deadEntity.typeId === "minecraft:player") {
       closeScreen(event.deadEntity.id);
+      releaseCamera(event.deadEntity.id, event.deadEntity);
     }
   } catch (e) {
     // ignore

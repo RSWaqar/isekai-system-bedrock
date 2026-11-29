@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.isekai_shield": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": 1
+        },
+        {
+          "yaw*_up": "query.distance_from_camera > 2.0"
+        }
+      ]
+    }
+  }
+}

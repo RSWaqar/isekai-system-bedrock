@@ -1,3 +1,7 @@
 item.isekai:system_orb=System Orb
 item.isekai:system_orb.name=System Orb
 entity.isekai:system_screen.name=System Screen
+entity.isekai:system_button.name=System Button
+entity.isekai:system_shield.name=System Shield
+entity.isekai:system_blast.name=System Shockwave
+entity.isekai:system_wave.name=System Ground Wave

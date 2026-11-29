@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Isekai System RP - Step 1.5",
-    "description": "Glass look, animations, shield and shockwave visuals.",
+    "name": "Isekai System RP - Step 1.7",
+    "description": "Rolling ground wave with cracks, shield frame, glass look.",
     "uuid": "b4841a2e-2066-4f8c-bc95-cd372d678c96",
     "version": [
       1,
-      5,
+      7,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "5c0565f9-f18c-4ade-8cb0-32991a1ca9cd",
       "version": [
         1,
-        5,
+        7,
         0
       ]
     }

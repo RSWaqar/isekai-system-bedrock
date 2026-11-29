@@ -1,5 +1,6 @@
 import { world, system } from "@minecraft/server";
 import { XP_CONFIG, xpForMob, addSystemXp } from "./progress.js";
+import { playBlastCamera } from "./cinematic.js";
 
 // =====================================================
 //  GUARDIAN: what happens around you when the System opens
@@ -8,12 +9,18 @@ import { XP_CONFIG, xpForMob, addSystemXp } from "./progress.js";
 //  Terrain is NOT damaged: the shockwave only affects living things.
 // =====================================================
 export const BLAST_ID = "isekai:system_blast";
+export const WAVE_ID = "isekai:system_wave";
 export const SHIELD_ID = "isekai:system_shield";
 
 export const GUARD_CONFIG = {
   blastRadius: 6,        // blocks. Keep equal to the final scale in system_blast.animation.json
   blastTicks: 12,        // the wave reaches full size in this many ticks (20 = 1 second)
-  blastLifeTicks: 34,    // the ring picture is removed after this long
+  blastLifeTicks: 42,    // the ring and ground-wave pictures are removed after this long
+  cooldownTicks: 6000,   // the shockwave can fire once per this long (6000 = 5 minutes). The shield has NO cooldown.
+  shakeIntensity: 0.12,  // screen tremble when the wave fires (0 = off)
+  shakeSeconds: 0.9,
+  leadTicks: 3,          // shield lock: how many ticks ahead of you it is placed while you move
+  maxLeadBlocks: 2.5,    // safety cap for that lead
   effectTicks: 40,       // how long each shield effect refresh lasts
   // These are NEVER affected by the shockwave. Delete a line to include that type.
   protectedTypes: [
@@ -38,9 +45,13 @@ const ALWAYS_SKIP = [
   "isekai:system_button",
   "isekai:system_shield",
   "isekai:system_blast",
+  "isekai:system_wave",
 ];
 
-const blasts = []; // { dim, center, start, ring, owner, xp, count, seen, reported }
+const KEY_BLAST_AT = "sys_blast_at";
+let leadTicks = GUARD_CONFIG.leadTicks; // can be changed live with /scriptevent sys:lead <number>
+
+const blasts = []; // { dim, center, start, ring, wave, owner, xp, count, seen, reported }
 
 // main.js registers a function here to show the "Blessing" popup
 let blessingHandler = null;
@@ -61,11 +72,46 @@ export function trackedBlastIds() {
   for (const b of blasts) {
     try {
       if (b.ring) ids.add(b.ring.id);
+      if (b.wave) ids.add(b.wave.id);
     } catch (e) {
       // ignore
     }
   }
   return ids;
+}
+
+// ---------- Shockwave cooldown (world time, so it survives leaving and rejoining) ----------
+function worldTick() {
+  try {
+    return world.getAbsoluteTime();
+  } catch (e) {
+    return system.currentTick;
+  }
+}
+
+export function blastCooldownLeft(player) {
+  const last = player.getDynamicProperty(KEY_BLAST_AT);
+  if (typeof last !== "number") return 0;
+  const left = last + GUARD_CONFIG.cooldownTicks - worldTick();
+  if (left > GUARD_CONFIG.cooldownTicks) return 0; // saved time is from a different world: ignore
+  return Math.max(0, left);
+}
+
+export function formatCooldown(ticks) {
+  const s = Math.ceil(ticks / 20);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+export function clearBlastCooldown(player) {
+  player.setDynamicProperty(KEY_BLAST_AT, undefined);
+}
+
+// Fires the shockwave only if it is recharged. Returns true if it fired.
+export function tryBlast(player) {
+  if (blastCooldownLeft(player) > 0) return false;
+  player.setDynamicProperty(KEY_BLAST_AT, worldTick());
+  triggerBlast(player);
+  return true;
 }
 
 // ---------- Shockwave ----------
@@ -75,15 +121,31 @@ export function triggerBlast(player) {
   const center = { x: loc.x, y: loc.y, z: loc.z };
 
   let ring;
+  let wave;
   try {
     ring = dim.spawnEntity(BLAST_ID, { x: center.x, y: center.y + 0.02, z: center.z });
   } catch (e) {
     console.warn(`Blast ring error: ${e}`);
   }
+  try {
+    wave = dim.spawnEntity(WAVE_ID, { x: center.x, y: center.y + 0.02, z: center.z });
+  } catch (e) {
+    console.warn(`Ground wave error: ${e}`);
+  }
   blasts.push({
-    dim, center, start: system.currentTick, ring,
+    dim, center, start: system.currentTick, ring, wave,
     owner: player, xp: 0, count: 0, seen: new Set(), reported: false,
   });
+
+  playBlastCamera(player);
+
+  if (GUARD_CONFIG.shakeIntensity > 0) {
+    try {
+      player.runCommand(`camerashake add @s ${GUARD_CONFIG.shakeIntensity} ${GUARD_CONFIG.shakeSeconds} positional`);
+    } catch (e) {
+      // camera shake not available: the wave still plays
+    }
+  }
 
   try {
     player.playSound("random.explode", { volume: 0.5, pitch: 1.5 });
@@ -154,6 +216,7 @@ system.runInterval(() => {
 
     if (t >= GUARD_CONFIG.blastLifeTicks) {
       removeSafe(b.ring);
+      removeSafe(b.wave);
       blasts.splice(i, 1);
     }
   }
@@ -169,8 +232,25 @@ export function spawnShield(player) {
   }
 }
 
+// The shield is placed a few ticks AHEAD of you along your movement, which cancels the
+// delay between the game moving you and the picture of the shield catching up.
 export function followShield(shield, player) {
-  shield.teleport(player.location, { dimension: player.dimension });
+  const loc = player.location;
+  const v = player.getVelocity();
+  let dx = v.x * leadTicks;
+  let dz = v.z * leadTicks;
+  const len = Math.hypot(dx, dz);
+  if (len > GUARD_CONFIG.maxLeadBlocks) {
+    dx = (dx / len) * GUARD_CONFIG.maxLeadBlocks;
+    dz = (dz / len) * GUARD_CONFIG.maxLeadBlocks;
+  }
+  // Vertical lead only for real jumps/falls (standing still reports a tiny downward speed)
+  let dy = Math.abs(v.y) > 0.12 ? v.y * leadTicks : 0;
+  dy = Math.max(-GUARD_CONFIG.maxLeadBlocks, Math.min(GUARD_CONFIG.maxLeadBlocks, dy));
+  shield.teleport(
+    { x: loc.x + dx, y: loc.y + dy, z: loc.z + dz },
+    { dimension: player.dimension }
+  );
 }
 
 // Keeps you safe while the System is open (refreshed every half second)
@@ -184,3 +264,26 @@ export function applyGuardEffects(player) {
     console.warn(`Guard effect error: ${e}`);
   }
 }
+
+// ---------- Test commands ----------
+//   /scriptevent sys:blastreset  -> shockwave is ready again right now
+//   /scriptevent sys:blast       -> fire the shockwave at once (ignores and keeps the cooldown)
+//   /scriptevent sys:lead 4      -> change the shield lock lead live (try 2 to 6)
+system.afterEvents.scriptEventReceive.subscribe((event) => {
+  const player = event.sourceEntity;
+  if (!player || player.typeId !== "minecraft:player") return;
+  if (event.id === "sys:blastreset") {
+    clearBlastCooldown(player);
+    player.onScreenDisplay.setActionBar("§bShockwave ready");
+  } else if (event.id === "sys:blast") {
+    triggerBlast(player);
+  } else if (event.id === "sys:lead") {
+    const n = parseFloat(event.message);
+    if (Number.isFinite(n) && n >= 0 && n <= 10) {
+      leadTicks = n;
+      player.onScreenDisplay.setActionBar(`§bShield lead: §f${n}`);
+    } else {
+      player.onScreenDisplay.setActionBar(`§7Shield lead is §f${leadTicks}§7. Use /scriptevent sys:lead 4`);
+    }
+  }
+});
