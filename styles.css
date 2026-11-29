@@ -1045,3 +1045,50 @@ body {
   .cinematic-art, .cinematic-image { animation: none !important; transition: none !important; }
   .cinematic-particle { display: none; }
 }
+
+
+/* Final specificity fixes and fragment telemetry. */
+.cinematic.is-landscape .cinematic-image { transform: scale(1.38); }
+.cinematic.is-landscape .caption-fourth {
+  left: auto;
+  right: clamp(26px, 9vw, 132px);
+  text-align: right;
+}
+.cinematic.is-landscape .caption-fourth p { margin-left: auto; }
+.cinematic.is-landscape .caption-fifth {
+  left: auto;
+  right: clamp(26px, 9vw, 132px);
+  text-align: right;
+}
+.cinematic.is-landscape .caption-fifth p { margin-left: auto; }
+.descent-track {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+}
+.descent-track i {
+  display: block;
+  width: clamp(13px, 2vw, 25px);
+  height: 2px;
+  background: rgba(255, 190, 198, .24);
+  transition: background .3s ease, box-shadow .3s ease;
+}
+.descent-track i.is-current {
+  background: #ff617b;
+  box-shadow: 0 0 10px rgba(255, 55, 88, .72);
+}
+@media (max-width: 700px) {
+  .cinematic.is-landscape .cinematic-image { transform: scale(1.48); }
+  .cinematic.is-landscape .caption-fourth,
+  .cinematic.is-landscape .caption-fifth {
+    left: 18px;
+    right: 18px;
+    text-align: left;
+  }
+  .cinematic.is-landscape .caption-fourth p,
+  .cinematic.is-landscape .caption-fifth p { margin-left: 0; }
+  .descent-track { gap: 3px; margin-left: 3px; }
+  .descent-track i { width: 10px; }
+  .glass-coordinate { display: none; }
+}
