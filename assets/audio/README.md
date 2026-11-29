@@ -1,25 +1,27 @@
 # Isekai System Website Audio
 
-Place the downloaded MP3 files in the matching folders below.
+The website reads the music files directly from this folder. Keep the filenames unchanged.
 
-## Ambient
-- main-drone.mp3
-- descent.mp3
-- deep-drone.mp3
+## Music playlist
 
-## Glitch
-- system-glitch.mp3
+- 01 - KASANERU [1153382560].mp3
+- 02 - I SAW A DREAM [1153382554].mp3
+- 03 - WHAT'S THE WEATHER [1153382542].mp3
+- 04 - TEA PARTY [1153382527].mp3
+- 05 - THE FATE OF A SPIRIT [1153382509].mp3
+- 06 - THE PUPPET MASTER [1153382500].mp3
+- 07 - A SERVANT [1153382494].mp3
+- 08 - HER AMETHYST EYES [1153382485].mp3
+- 09 - BEHEAD ME [1153382473].mp3
 
-## Horror
-- demonic-drone.mp3
-- heartbeat.mp3
-- whisper.mp3
-- impact.mp3
+## UI sound effects
 
-## UI
-- system-click.mp3
-- system-alert.mp3
+The website uses these files from the `ui` folder:
 
-Keep the filenames exactly as written. The website will use these local files after the audio system is implemented.
+- `Select - 01.wav` for interface selections
+- `HUD Screen - 01.wav` when audio activates
+- `Notification.wav` for the ACKNOWLEDGE interaction
 
-Only upload audio files that you have permission to use. Keep the source and license details for each downloaded sound.
+Other uploaded UI effects remain available for future interactions.
+
+Playback begins only after a visitor enables sound. Keep source and license details for every audio file you publish.
