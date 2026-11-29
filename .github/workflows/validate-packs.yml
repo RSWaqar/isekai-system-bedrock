@@ -1,0 +1,47 @@
+name: Validate pack manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  manifests:
+    name: Check pack manifests and fixed UUIDs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          expected = {
+              "IsekaiSystem_BP/manifest.json": {
+                  "header": "1d299336-bb9c-4dc8-be3f-fe0222686556",
+                  "modules": {
+                      "9f95b1a0-333b-4d15-be01-d42f21ee6296",
+                      "047a4eb1-daaa-4341-899f-742b7f5664ff",
+                  },
+              },
+              "IsekaiSystem_RP/manifest.json": {
+                  "header": "b4841a2e-2066-4f8c-bc95-cd372d678c96",
+                  "modules": {"5c0565f9-f18c-4ade-8cb0-32991a1ca9cd"},
+              },
+          }
+
+          root = Path("src")
+          for relative, wanted in expected.items():
+              path = root / relative
+              data = json.loads(path.read_text(encoding="utf-8"))
+              assert data["header"]["uuid"] == wanted["header"], f"Unexpected header UUID in {path}"
+              actual_modules = {module["uuid"] for module in data.get("modules", [])}
+              assert actual_modules == wanted["modules"], f"Unexpected module UUIDs in {path}: {actual_modules}"
+              print(f"OK: {path}")
+
+          print("All pack manifests passed.")
+          PY
