@@ -83,7 +83,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #ff6973;outline-offset:4p
 
 
 /* CINEMATIC DESCENT — supplied vertical artwork */
-.hero-art{background-image:linear-gradient(90deg,rgba(9,3,4,.88),rgba(9,3,4,.55) 42%,rgba(9,3,4,.12)),linear-gradient(0deg,#090304 0%,transparent 38%),url("assets/cinematic/isekai-cinematic-scroll.webp");background-position:center 38%;background-size:cover;opacity:.82}
+.hero-art{background-image:linear-gradient(90deg,rgba(9,3,4,.88),rgba(9,3,4,.55) 42%,rgba(9,3,4,.12)),linear-gradient(0deg,#090304 0%,transparent 38%),var(--cinematic-art,url("assets/concept/1795943367223.png"));background-position:center 38%;background-size:cover;opacity:.82}
 .hero-vignette{background:radial-gradient(ellipse at 72% 48%,rgba(220,35,50,.18),transparent 48%)}
 .progress-line{background:linear-gradient(90deg,#7b0d19,#f04452,#ff9a9e)}
 .eyebrow,.tiny-label{color:#ed5963}
